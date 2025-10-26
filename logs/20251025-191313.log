@@ -1,0 +1,2698 @@
+=== START 2025-10-25 10:13:13 UTC ===
+Manifest: /Users/akitani/codexAutoPR/repos.json
+Log file: /Users/akitani/codexAutoPR/logs/20251025-191313.log
+
+=== Processing: https://github.com/2001Y/app-4-marin.git ===
+Cloning -> /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313
+Cloning into '/Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313'...
+Repo git identity (ensured): name='2001Y' email='{"message":"Not Found","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"404"}'
+Base branch: main
+Switched to a new branch 'codex/codexAutoPR-main-20251025-191313'
+branch 'codex/codexAutoPR-main-20251025-191313' set up to track 'origin/main'.
+OpenAI Codex v0.49.0 (research preview)
+--------
+workdir: /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313
+model: gpt-5-codex
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: auto
+session id: 019a1adb-c9fd-71d2-b19b-08251630752d
+--------
+user
+可読性を上げるための小さなリファクタリングをしてください
+ERROR: MCP client for `gemini-cli` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `chrome-devtools` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `cipher` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `codex-mcp` failed to start: handshaking with MCP server failed: connection closed: initialize response
+ERROR: MCP client for `serena` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `o3` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `shadcn` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `context7` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `vibe_kanban` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `deepwiki` failed to start: handshaking with MCP server failed: connection closed: initialize response
+
+thinking
+**Checking available MCP servers**
+tool codex.list_mcp_resources({})
+codex.list_mcp_resources({}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resources\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Considering need for templates**
+tool codex.list_mcp_resource_templates({})
+codex.list_mcp_resource_templates({}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resourceTemplates\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Checking availability of MCP and commands**
+exec
+bash -lc ls in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 13ms:
+PRIVACY.md
+README.md
+_docs
+_logs
+_schema
+data
+fix-app-icon.command
+forMarin
+forMarinTests
+forMarinUITests
+
+thinking
+**Searching for serenaMCP tool and README**
+exec
+bash -lc "sed -n '1,200p' README.md" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 29ms:
+# forMarin
+
+プライベートな 1 対 1 チャット & 無音ビデオ通話アプリ
+
+## アプリについて
+
+forMarin は、大切な人とだけつながるプライベートなコミュニケーションアプリです。サーバーを経由しない完全な P2P 接続により、あなたのメッセージとビデオ通話は二人だけの秘密の空間になります。
+
+### 特徴
+
+#### 🔒 完全プライベート
+
+- CloudKit プライベートデータベースを使用
+- メッセージは暗号化されて同期
+- サーバーにデータを保存しません
+
+#### 💬 マルチルームチャット
+
+- 複数の相手とそれぞれプライベートなチャットルームを作成
+- チャットリストで会話を簡単に切り替え
+
+thinking
+**Investigating project structure**
+exec
+bash -lc 'ls forMarin' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 29ms:
+AppDelegate.swift
+Assets.xcassets
+BuildChecks.swift
+Controllers
+Extensions
+ImagePreviewComponents.swift
+Info.plist
+Models
+SceneDelegate.swift
+Views
+feature
+forMarin.entitlements
+forMarinApp.swift
+logo.mov
+logo2.mp4
+logo3.mp4
+
+thinking
+**Exploring project structure and docs**
+exec
+bash -lc 'ls _docs' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 17ms:
+_task
+cktool_setup.md
+
+thinking
+**Investigating project overview and resources**
+exec
+bash -lc 'ls forMarin/Controllers' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 21ms:
+AttachmentManager.swift
+AudioSessionManager.swift
+CKSyncEngineManager.swift
+CloudKitChatManager.swift
+CloudKitSchema.swift
+CloudKitShareHandler.swift
+ConflictResolver.swift
+DualCameraRecorder.swift
+ImageCacheManager.swift
+InvitationManager.swift
+LocalRoomNameResolver.swift
+LogCollector.swift
+MessageStore.swift
+MessageSyncPipeline.swift
+ModelContainerBroker.swift
+OfflineDetectionManager.swift
+OfflineManager.swift
+OverlaySupport.swift
+P2PController.swift
+PerformanceOptimizer.swift
+
+thinking
+**Identifying target areas for readability refactor**
+exec
+bash -lc 'rg -n "serena" -n' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 exited 1 in 53ms:
+
+
+thinking
+**Checking command and repo state**
+exec
+bash -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 61ms:
+## codex/codexAutoPR-main-20251025-191313...origin/main
+
+thinking
+**Considering whether to create a plan**
+exec
+bash -lc 'ls forMarin/Views' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 25ms:
+AppShareSheet.swift
+CalendarView.swift
+CameraDualButton.swift
+ChatListView.swift
+ChatView.swift
+ChatViewComposeBar.swift
+ChatViewHelpers.swift
+ChatViewMessageBubble.swift
+ContentView.swift
+DualCamPreviewView.swift
+DualCamRecorderView.swift
+FaceTimeButton.swift
+FeaturesPage.swift
+FloatingVideoOverlay.swift
+InviteUnifiedSheet.swift
+MCEmojiPickerSheet.swift
+MessageActionSheet.swift
+NameInputSheet.swift
+OfflineStatusView.swift
+PhotoReviewView.swift
+
+thinking
+**Planning readability refactor steps**
+Plan update
+  → コードベースの概要把握と対象箇所の調査（serenaMCPが使えないためローカル探索で代替）
+  • 可読性向上のための小規模リファクタリングを実施して検証
+  • 作業内容と追加観察点の整理（_docs への記録と疑わしい実装リストアップ）
+
+thinking
+**Inspecting OfflineManager.swift**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/OfflineManager.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 18ms:
+import Foundation
+import Network
+import SwiftData
+import CloudKit
+
+@MainActor
+class OfflineManager: ObservableObject {
+    static let shared = OfflineManager()
+    
+    @Published var isOnline: Bool = true
+    @Published var queuedMessagesCount: Int = 0
+    @Published var lastSyncDate: Date?
+    
+    private let monitor = NWPathMonitor()
+    private let monitorQueue = DispatchQueue(label: "NetworkMonitor")
+    
+    
+    private init() {
+        setupNetworkMonitoring()
+    }
+
+thinking
+**Planning readability refactor and documentation**
+
+I’m thinking about improving readability by refactoring `getConnectionType` to use a switch or mapping, and reorganizing `queueMessage`, `processOfflineQueue`, and `clearQueue` to use early `guard #available` exits to reduce nesting; I want to avoid adding temporary flags and follow official guidelines. I’ll also gather suspicious code areas marked by TODOs or old comments, mainly in `OfflineManager`, and prepare a Markdown doc summarizing my architectural understanding and findings to include in `_docs`. I need to acknowledge some limitations due to the environment in the final message.
+exec
+bash -lc 'rg -n "TODO"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 exited 1 in 52ms:
+
+
+thinking
+**Checking for 'HACK' tags**
+exec
+bash -lc 'rg -n "HACK"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 exited 1 in 38ms:
+
+
+thinking
+**Searching for temporary guards and flags**
+exec
+bash -lc "rg -n \"flag\" -g'*.swift'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 20ms:
+forMarin/Controllers/LogCollector.swift:109:        queue.async(flags: .barrier) {
+forMarin/Controllers/LogCollector.swift:123:        queue.async(flags: .barrier) {
+forMarin/Controllers/MessageSyncPipeline.swift:89:    // Schema creation flag
+forMarin/Controllers/P2PController.swift:172:        log("[P2P] init flags: hasPublishedOffer=\(hasPublishedOffer) hasSetRD=\(hasSetRemoteDescription) pendingCandidates=\(pendingRemoteCandidates.count)", category: "P2P")
+
+thinking
+**Inspecting schema creation flag**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/MessageSyncPipeline.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 30ms:
+import Foundation
+import CloudKit
+import SwiftData
+
+extension Notification.Name {
+    static let messagePipelineDidStart = Notification.Name("MessagePipelineDidStart")
+    static let messagePipelineDidFinish = Notification.Name("MessagePipelineDidFinish")
+    static let messagePipelineDidFail = Notification.Name("MessagePipelineDidFail")
+    static let messagePipelineDidReceiveMessage = Notification.Name("MessagePipelineDidReceiveMessage")
+    static let messagePipelineDidDeleteMessage = Notification.Name("MessagePipelineDidDeleteMessage")
+    static let messagePipelineDidUpdateReactions = Notification.Name("MessagePipelineDidUpdateReactions")
+    static let messagePipelineDidUpdateAttachment = Notification.Name("MessagePipelineDidUpdateAttachment")
+    static let messagePipelineZoneDidChange = Notification.Name("MessagePipelineZoneDidChange")
+}
+
+// MARK: - CloudKit Error Extensions
+
+extension Error {
+    var isConflictError: Bool {
+        if let ckError = self as? CKError {
+
+thinking
+**Continuing to gather more information**
+exec
+bash -lc "sed -n '200,400p' forMarin/Controllers/MessageSyncPipeline.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 27ms:
+            log("❌ Unified sync failed for all messages: \(error)", category: "MessageSyncPipeline")
+            notifySyncFailed(roomID: nil, error: error)
+        }
+    }
+    
+    /// 役割ベースの同期戦略を取得（デバッグ/診断用）
+    func getSyncStrategy(for roomID: String) async -> String {
+        let chatManager = CloudKitChatManager.shared
+        let cached = chatManager.isOwnerCached(roomID)
+        let isOwner: Bool
+        if let cached { isOwner = cached } else { isOwner = await chatManager.isOwnerOfRoom(roomID) }
+        
+        if isOwner {
+            return "OWNER - Private DB (default + shared zones)"
+        } else {
+            return "PARTICIPANT - Shared DB (2-stage fetch)"
+        }
+    }
+    
+
+
+thinking
+**Refactoring OfflineManager.swift for readability**
+
+I'm planning to improve the readability in `OfflineManager.swift` by restructuring OS availability checks with early guards in key functions and consolidating repeated code for updating queued message stats into a private helper method. I'll rewrite `queueMessage`, `processOfflineQueue`, and `clearQueue` accordingly, keep existing logging behavior, and simplify the `getConnectionType` function by using a local constant array for interface types. This should make the code cleaner without changing behavior, and I'll apply these changes using a patch.
+file update
+M /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313/forMarin/Controllers/OfflineManager.swift
+@@ -44,19 +44,19 @@
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+@@ -65,10 +65,7 @@
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+@@ -81,9 +78,11 @@
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+@@ -115,12 +114,13 @@
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+@@ -130,2 +130,10 @@
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+apply_patch(auto_approved=true) exited 0 in 36ms:
+Success. Updated the following files:
+M forMarin/Controllers/OfflineManager.swift
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Reviewing MainActor usage and plan updates**
+Plan update
+  ✓ コードベースの概要把握と対象箇所の調査（serenaMCPが使えないためローカル探索で代替）
+  → 可読性向上のための小規模リファクタリングを実施して検証
+  • 作業内容と追加観察点の整理（_docs への記録と疑わしい実装リストアップ）
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Preparing documentation summary**
+exec
+bash -lc "rg -n \"legacy\" -g'*.swift'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 32ms:
+forMarin/Models/MessageReaction.swift:46:        if userID.isEmpty, let legacyUserID = record["userID"] as? String {
+forMarin/Models/MessageReaction.swift:47:            userID = legacyUserID
+forMarin/Views/MCEmojiPickerSheet.swift:35:        // Optional legacy callback (pre-1.2.0)
+forMarin/Controllers/UserIDManager.swift:21:        static let legacyDeviceID = "LegacyDeviceID" 
+forMarin/Controllers/UserIDManager.swift:118:        log("Performing legacy migration...", category: "UserIDManager")
+forMarin/Controllers/UserIDManager.swift:122:        UserDefaults.standard.set(oldDeviceID, forKey: Keys.legacyDeviceID)
+forMarin/Controllers/UserIDManager.swift:126:            name: .legacyDataMigrationRequired,
+forMarin/Controllers/UserIDManager.swift:128:            userInfo: ["legacyDeviceID": oldDeviceID]
+forMarin/Controllers/UserIDManager.swift:166:            "legacyDeviceID": UserDefaults.standard.string(forKey: Keys.legacyDeviceID) ?? "nil",
+forMarin/Controllers/UserIDManager.swift:176:        UserDefaults.standard.removeObject(forKey: Keys.legacyDeviceID)
+forMarin/Controllers/UserIDManager.swift:226:    static let legacyDataMigrationRequired = Notification.Name("LegacyDataMigrationRequired")
+forMarin/Controllers/CloudKitChatManager.swift:196:            } else if let legacy = try? JSONDecoder().decode([String: String].self, from: data) {
+forMarin/Controllers/CloudKitChatManager.swift:198:                for (roomID, zoneName) in legacy {
+forMarin/Controllers/CloudKitChatManager.swift:211:            } else if let legacy = try? JSONDecoder().decode([String: String].self, from: data) {
+forMarin/Controllers/CloudKitChatManager.swift:213:                for (roomID, zoneName) in legacy {
+forMarin/Controllers/CloudKitChatManager.swift:647:            let legacyRemoved = await purgeLegacyPendingInvites(modelContext: modelContext)
+forMarin/Controllers/CloudKitChatManager.swift:648:            removedRooms.formUnion(legacyRemoved)
+forMarin/Controllers/CloudKitChatManager.swift:680:                        log("⚠️ [MAINTENANCE] Failed to purge legacy pending invite roomID=\(room.roomID): \(error)", category: "zone")
+forMarin/Controllers/CloudKitChatManager.swift:685:            log("⚠️ [MAINTENANCE] Failed to enumerate rooms for legacy purge: \(error)", category: "zone")
+forMarin/Controllers/CloudKitChatManager.swift:1178:            log("   • Clear legacy CloudKit data (CD_ChatRoom → Room, body → text)", category: "zone")
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Identifying legacy code and updating plan**
+Plan update
+  ✓ コードベースの概要把握と対象箇所の調査（serenaMCPが使えないためローカル探索で代替）
+  ✓ 可読性向上のための小規模リファクタリングを実施して検証
+  → 作業内容と追加観察点の整理（_docs への記録と疑わしい実装リストアップ）
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Preparing project documentation plan**
+exec
+bash -lc "nl -ba forMarin/Controllers/OfflineManager.swift | sed -n '1,200p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 35ms:
+     1	import Foundation
+     2	import Network
+     3	import SwiftData
+     4	import CloudKit
+     5	
+     6	@MainActor
+     7	class OfflineManager: ObservableObject {
+     8	    static let shared = OfflineManager()
+     9	    
+    10	    @Published var isOnline: Bool = true
+    11	    @Published var queuedMessagesCount: Int = 0
+    12	    @Published var lastSyncDate: Date?
+    13	    
+    14	    private let monitor = NWPathMonitor()
+    15	    private let monitorQueue = DispatchQueue(label: "NetworkMonitor")
+    16	    
+    17	    
+    18	    private init() {
+    19	        setupNetworkMonitoring()
+    20	    }
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Planning project overview documentation**
+exec
+bash -lc "nl -ba forMarin/Controllers/MessageSyncPipeline.swift | sed -n '60,140p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 29ms:
+    60	    private let messageDesiredKeys: [String] = [
+    61	        // Message
+    62	        "roomID",
+    63	        "senderID",
+    64	        "text",
+    65	        "timestamp",
+    66	        "attachment",
+    67	        "createdAt",
+    68	        // Common refs used by non-Message types too
+    69	        CKSchema.FieldKey.messageRef,
+    70	        CKSchema.FieldKey.memberRef,
+    71	        CKSchema.FieldKey.emoji,
+    72	        // MessageAttachment
+    73	        CKSchema.FieldKey.asset,
+    74	        // SignalMailbox
+    75	        CKSchema.FieldKey.userId,
+    76	        CKSchema.FieldKey.targetUserId,
+    77	        CKSchema.FieldKey.intentEpoch,
+    78	        CKSchema.FieldKey.callEpoch,
+    79	        CKSchema.FieldKey.consumedEpoch,
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Checking usage of hasTriggeredLegacyReset**
+exec
+bash -lc "rg -n \"hasTriggeredLegacyReset\" -n forMarin -g'*.swift'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 48ms:
+forMarin/Controllers/MessageSyncPipeline.swift:100:    private var hasTriggeredLegacyReset: Bool = false
+forMarin/Controllers/MessageSyncPipeline.swift:729:            if record.recordType == "Message" && !hasTriggeredLegacyReset {
+forMarin/Controllers/MessageSyncPipeline.swift:730:                hasTriggeredLegacyReset = true
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Viewing lines around 700**
+exec
+bash -lc "nl -ba forMarin/Controllers/MessageSyncPipeline.swift | sed -n '700,760p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 30ms:
+   700	    
+   701	    // MARK: - Record Conversion
+   702	    
+   703	    private func createCKRecord(from message: Message, zoneID: CKRecordZone.ID) -> CKRecord {
+   704	        let recordID = CKRecord.ID(recordName: message.ckRecordName ?? UUID().uuidString, zoneID: zoneID)
+   705	        let record = CKRecord(recordType: "Message", recordID: recordID)
+   706	        
+   707	        record["roomID"] = message.roomID as CKRecordValue
+   708	        record["senderID"] = message.senderID as CKRecordValue
+   709	        record["text"] = (message.body ?? "") as CKRecordValue
+   710	        record["timestamp"] = message.createdAt as CKRecordValue
+   711	        
+   712	        // Handle asset path for images/videos
+   713	        if let assetPath = message.assetPath {
+   714	            let assetURL = URL(fileURLWithPath: assetPath)
+   715	            if FileManager.default.fileExists(atPath: assetPath) {
+   716	                record["attachment"] = CKAsset(fileURL: assetURL)
+   717	            }
+   718	        }
+   719	        
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Planning summary document creation**
+
+I'll create a detailed doc outlining the project overview, key components, and suspicious code areas like schema flags and legacy migration hooks, plus potential new requirements. To do this, I'll gather specifics from relevant files and write the doc using apply_patch for adding a new file.
+exec
+bash -lc "sed -n '1,220p' forMarin/Controllers/UserIDManager.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 27ms:
+import Foundation
+import CloudKit
+import UIKit
+import SwiftData
+
+/// ユーザーID統一管理クラス
+/// CloudKit UserIDとデバイスIDの統合管理を行い、アプリ全体で一貫したユーザー識別を提供
+@MainActor
+class UserIDManager: ObservableObject {
+    static let shared = UserIDManager()
+    
+    private let container = CloudKitChatManager.shared.containerForSharing
+    
+    @Published private(set) var unifiedUserID: String?
+    @Published private(set) var isInitialized: Bool = false
+    @Published private(set) var initializationError: Error?
+    
+    // UserDefaults keys
+    private enum Keys {
+        static let unifiedUserID = "UnifiedUserID"
+file update:
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Documenting suspicious legacy ID usage and refactor notes**
+
+I'm drafting a detailed project overview doc covering repo structure, key modules, changes made—especially around OfflineManager—and highlighting suspicious legacy patterns like DeviceID fallback in UserIDManager despite CloudKit constraints. I'll also note possible missing behaviors for older OS versions and instrumentation gaps, consolidating these observations and file references into a clear summary.
+file update
+A /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313/_docs/project-overview-20251025.md
+# forMarin 概要メモ (2025-10-25)
+
+## リポジトリ概観
+- P2P チャット & 無音ビデオ通話アプリ（README.md 参照）。
+- `forMarin/Controllers` に CloudKit / P2P / 同期管理の主要ロジック、`Views` に SwiftUI 画面群。
+- CKSyncEngine ベースの最新実装と、"legacy" と名付けられた旧実装の同居が散見される。
+
+## 今回の調査と変更
+- `OfflineManager`（`forMarin/Controllers/OfflineManager.swift`）で OS バージョン判定とキュー統計更新の重複を整理し、可読性を向上。
+- NWPath から接続種別を求める分岐も簡素化し、ログ出力が常に最新キュー件数を参照するよう統一。
+
+## 気になる実装メモ
+1. `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に "Schema creation flag" コメントが残るが旗本体や設定処理が存在せず、不要なレガシー記述の可能性。
+2. 同ファイル `:723-744` で必須フィールド欠落時に `CloudKitChatManager.shared.performCompleteReset` を即実行するガード（`hasTriggeredLegacyReset`）があり、誤検出時でも全リセットされる恐れ。判定ロジックの検証やリカバリ方針の明文化が必要そう。
+3. `forMarin/Controllers/UserIDManager.swift:52-108` では "CloudKit必須" としつつ `LegacyDeviceID` を `UserDefaults` に常時書き戻しており、不要な一時データが残存する。旧デバイス ID 運用を継続するなら仕様化、不要なら削除対象候補。
+
+## 追加要件として検討したい項目
+- iOS 17 未満を公式にサポートしないか（CKSyncEngine を利用する各機能で明確化すると実装が単純化）。
+- CloudKit リセット系の自動実行条件とログ出力フォーマットを仕様化し、リモートサポート時に誤操作を避ける仕組みを設ける。
+- Legacy 移行フローが完了済みかを telemetry/log で追跡できるよう、成功フラグと最終実施日時を集計する仕組みがあると便利。
+
+## MCP 利用状況
+- DeepWiki / Serena などの MCP サーバーはこの環境で検出できなかったため、ローカルリポジトリ探索で代替。
+apply_patch(auto_approved=true) exited 0 in 71ms:
+Success. Updated the following files:
+A _docs/project-overview-20251025.md
+file update:
+diff --git a/_docs/project-overview-20251025.md b/_docs/project-overview-20251025.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..258773f15548aed3b03b10bf971a8e7c21f41eab
+--- /dev/null
++++ b/_docs/project-overview-20251025.md
+@@ -0,0 +1,23 @@
++# forMarin 概要メモ (2025-10-25)
++
++## リポジトリ概観
++- P2P チャット & 無音ビデオ通話アプリ（README.md 参照）。
++- `forMarin/Controllers` に CloudKit / P2P / 同期管理の主要ロジック、`Views` に SwiftUI 画面群。
++- CKSyncEngine ベースの最新実装と、"legacy" と名付けられた旧実装の同居が散見される。
++
++## 今回の調査と変更
++- `OfflineManager`（`forMarin/Controllers/OfflineManager.swift`）で OS バージョン判定とキュー統計更新の重複を整理し、可読性を向上。
++- NWPath から接続種別を求める分岐も簡素化し、ログ出力が常に最新キュー件数を参照するよう統一。
++
++## 気になる実装メモ
++1. `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に "Schema creation flag" コメントが残るが旗本体や設定処理が存在せず、不要なレガシー記述の可能性。
++2. 同ファイル `:723-744` で必須フィールド欠落時に `CloudKitChatManager.shared.performCompleteReset` を即実行するガード（`hasTriggeredLegacyReset`）があり、誤検出時でも全リセットされる恐れ。判定ロジックの検証やリカバリ方針の明文化が必要そう。
++3. `forMarin/Controllers/UserIDManager.swift:52-108` では "CloudKit必須" としつつ `LegacyDeviceID` を `UserDefaults` に常時書き戻しており、不要な一時データが残存する。旧デバイス ID 運用を継続するなら仕様化、不要なら削除対象候補。
++
++## 追加要件として検討したい項目
++- iOS 17 未満を公式にサポートしないか（CKSyncEngine を利用する各機能で明確化すると実装が単純化）。
++- CloudKit リセット系の自動実行条件とログ出力フォーマットを仕様化し、リモートサポート時に誤操作を避ける仕組みを設ける。
++- Legacy 移行フローが完了済みかを telemetry/log で追跡できるよう、成功フラグと最終実施日時を集計する仕組みがあると便利。
++
++## MCP 利用状況
++- DeepWiki / Serena などの MCP サーバーはこの環境で検出できなかったため、ローカルリポジトリ探索で代替。
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+file update:
+diff --git a/_docs/project-overview-20251025.md b/_docs/project-overview-20251025.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..258773f15548aed3b03b10bf971a8e7c21f41eab
+--- /dev/null
++++ b/_docs/project-overview-20251025.md
+@@ -0,0 +1,23 @@
++# forMarin 概要メモ (2025-10-25)
++
++## リポジトリ概観
++- P2P チャット & 無音ビデオ通話アプリ（README.md 参照）。
++- `forMarin/Controllers` に CloudKit / P2P / 同期管理の主要ロジック、`Views` に SwiftUI 画面群。
++- CKSyncEngine ベースの最新実装と、"legacy" と名付けられた旧実装の同居が散見される。
++
++## 今回の調査と変更
++- `OfflineManager`（`forMarin/Controllers/OfflineManager.swift`）で OS バージョン判定とキュー統計更新の重複を整理し、可読性を向上。
++- NWPath から接続種別を求める分岐も簡素化し、ログ出力が常に最新キュー件数を参照するよう統一。
++
++## 気になる実装メモ
++1. `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に "Schema creation flag" コメントが残るが旗本体や設定処理が存在せず、不要なレガシー記述の可能性。
++2. 同ファイル `:723-744` で必須フィールド欠落時に `CloudKitChatManager.shared.performCompleteReset` を即実行するガード（`hasTriggeredLegacyReset`）があり、誤検出時でも全リセットされる恐れ。判定ロジックの検証やリカバリ方針の明文化が必要そう。
++3. `forMarin/Controllers/UserIDManager.swift:52-108` では "CloudKit必須" としつつ `LegacyDeviceID` を `UserDefaults` に常時書き戻しており、不要な一時データが残存する。旧デバイス ID 運用を継続するなら仕様化、不要なら削除対象候補。
++
++## 追加要件として検討したい項目
++- iOS 17 未満を公式にサポートしないか（CKSyncEngine を利用する各機能で明確化すると実装が単純化）。
++- CloudKit リセット系の自動実行条件とログ出力フォーマットを仕様化し、リモートサポート時に誤操作を避ける仕組みを設ける。
++- Legacy 移行フローが完了済みかを telemetry/log で追跡できるよう、成功フラグと最終実施日時を集計する仕組みがあると便利。
++
++## MCP 利用状況
++- DeepWiki / Serena などの MCP サーバーはこの環境で検出できなかったため、ローカルリポジトリ探索で代替。
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Completing step 3 plan**
+Plan update
+  ✓ コードベースの概要把握と対象箇所の調査（serenaMCPが使えないためローカル探索で代替）
+  ✓ 可読性向上のための小規模リファクタリングを実施して検証
+  ✓ 作業内容と追加観察点の整理（_docs への記録と疑わしい実装リストアップ）
+file update:
+diff --git a/_docs/project-overview-20251025.md b/_docs/project-overview-20251025.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..258773f15548aed3b03b10bf971a8e7c21f41eab
+--- /dev/null
++++ b/_docs/project-overview-20251025.md
+@@ -0,0 +1,23 @@
++# forMarin 概要メモ (2025-10-25)
++
++## リポジトリ概観
++- P2P チャット & 無音ビデオ通話アプリ（README.md 参照）。
++- `forMarin/Controllers` に CloudKit / P2P / 同期管理の主要ロジック、`Views` に SwiftUI 画面群。
++- CKSyncEngine ベースの最新実装と、"legacy" と名付けられた旧実装の同居が散見される。
++
++## 今回の調査と変更
++- `OfflineManager`（`forMarin/Controllers/OfflineManager.swift`）で OS バージョン判定とキュー統計更新の重複を整理し、可読性を向上。
++- NWPath から接続種別を求める分岐も簡素化し、ログ出力が常に最新キュー件数を参照するよう統一。
++
++## 気になる実装メモ
++1. `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に "Schema creation flag" コメントが残るが旗本体や設定処理が存在せず、不要なレガシー記述の可能性。
++2. 同ファイル `:723-744` で必須フィールド欠落時に `CloudKitChatManager.shared.performCompleteReset` を即実行するガード（`hasTriggeredLegacyReset`）があり、誤検出時でも全リセットされる恐れ。判定ロジックの検証やリカバリ方針の明文化が必要そう。
++3. `forMarin/Controllers/UserIDManager.swift:52-108` では "CloudKit必須" としつつ `LegacyDeviceID` を `UserDefaults` に常時書き戻しており、不要な一時データが残存する。旧デバイス ID 運用を継続するなら仕様化、不要なら削除対象候補。
++
++## 追加要件として検討したい項目
++- iOS 17 未満を公式にサポートしないか（CKSyncEngine を利用する各機能で明確化すると実装が単純化）。
++- CloudKit リセット系の自動実行条件とログ出力フォーマットを仕様化し、リモートサポート時に誤操作を避ける仕組みを設ける。
++- Legacy 移行フローが完了済みかを telemetry/log で追跡できるよう、成功フラグと最終実施日時を集計する仕組みがあると便利。
++
++## MCP 利用状況
++- DeepWiki / Serena などの MCP サーバーはこの環境で検出できなかったため、ローカルリポジトリ探索で代替。
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**Preparing final verification**
+exec
+bash -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313 succeeded in 53ms:
+## codex/codexAutoPR-main-20251025-191313...origin/main
+ M forMarin/Controllers/OfflineManager.swift
+?? _docs/project-overview-20251025.md
+file update:
+diff --git a/_docs/project-overview-20251025.md b/_docs/project-overview-20251025.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..258773f15548aed3b03b10bf971a8e7c21f41eab
+--- /dev/null
++++ b/_docs/project-overview-20251025.md
+@@ -0,0 +1,23 @@
++# forMarin 概要メモ (2025-10-25)
++
++## リポジトリ概観
++- P2P チャット & 無音ビデオ通話アプリ（README.md 参照）。
++- `forMarin/Controllers` に CloudKit / P2P / 同期管理の主要ロジック、`Views` に SwiftUI 画面群。
++- CKSyncEngine ベースの最新実装と、"legacy" と名付けられた旧実装の同居が散見される。
++
++## 今回の調査と変更
++- `OfflineManager`（`forMarin/Controllers/OfflineManager.swift`）で OS バージョン判定とキュー統計更新の重複を整理し、可読性を向上。
++- NWPath から接続種別を求める分岐も簡素化し、ログ出力が常に最新キュー件数を参照するよう統一。
++
++## 気になる実装メモ
++1. `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に "Schema creation flag" コメントが残るが旗本体や設定処理が存在せず、不要なレガシー記述の可能性。
++2. 同ファイル `:723-744` で必須フィールド欠落時に `CloudKitChatManager.shared.performCompleteReset` を即実行するガード（`hasTriggeredLegacyReset`）があり、誤検出時でも全リセットされる恐れ。判定ロジックの検証やリカバリ方針の明文化が必要そう。
++3. `forMarin/Controllers/UserIDManager.swift:52-108` では "CloudKit必須" としつつ `LegacyDeviceID` を `UserDefaults` に常時書き戻しており、不要な一時データが残存する。旧デバイス ID 運用を継続するなら仕様化、不要なら削除対象候補。
++
++## 追加要件として検討したい項目
++- iOS 17 未満を公式にサポートしないか（CKSyncEngine を利用する各機能で明確化すると実装が単純化）。
++- CloudKit リセット系の自動実行条件とログ出力フォーマットを仕様化し、リモートサポート時に誤操作を避ける仕組みを設ける。
++- Legacy 移行フローが完了済みかを telemetry/log で追跡できるよう、成功フラグと最終実施日時を集計する仕組みがあると便利。
++
++## MCP 利用状況
++- DeepWiki / Serena などの MCP サーバーはこの環境で検出できなかったため、ローカルリポジトリ探索で代替。
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+
+thinking
+**構成内容まとめ**
+codex
+**実施内容**
+- `forMarin/Controllers/OfflineManager.swift:44-138` に guard ベースの iOS 17 判定を導入し、CKSyncEngine 呼び出し毎に重複していた pending 件数取得ロジックを `updateQueuedMessagesCount()` に集約。ネストを浅くしつつログでも常に最新件数を参照できるよう整理し、`getConnectionType()` も候補リスト走査で読みやすくしました。
+- `_docs/project-overview-20251025.md` を新規作成し、リポジトリ概要・今回の変更・レガシー実装修正候補・追加要件案・MCP 未利用理由（DeepWiki/Serena がこの環境で検出できなかったため手動調査に切替）を記録しました。
+
+**検証**
+- 実行せず：Xcode プロジェクトであり小規模リファクタのみのため、動作確認は未実施（ビルド手順指定なし）。
+
+**気になった実装・要件追加案**
+- `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に “Schema creation flag” コメントだけが残っており、実体や切替処理が欠落。不要なレガシー記述なら削除、必要なら公式なフラグ管理仕様を追加する要件化が必要そうです。
+- `forMarin/Controllers/MessageSyncPipeline.swift:723-744` では必須フィールド欠落検出時に `performCompleteReset` を即実行（`hasTriggeredLegacyReset` で 1 度のみ）。誤検出でも全データ初期化されるため、判定条件やフォールバックを仕様として固定する追加要件を検討したいです。
+- `forMarin/Controllers/UserIDManager.swift:52-108` は CloudKit 必須方針を掲げつつ、毎回 `LegacyDeviceID` を `UserDefaults` に書き戻すレガシー移行コードが残存。Legacy ID を今後も参照するのか、完全削除するのかを正式な要件として決めると実装がすっきりします。
+- CKSyncEngine 依存箇所（例: `forMarin/Controllers/OfflineManager.swift:44-102`）は実質 iOS 17 以上前提なので、サポート OS を公式に 17+ と定義する要件を追加するとガードやログ方針をさらに簡略化できます。
+
+**その他**
+- DeepWiki / Serena などの MCP サーバーは `list_mcp_resources` で検出できず、指示に従い可能な限りローカル探索で代替しました。
+file update:
+diff --git a/_docs/project-overview-20251025.md b/_docs/project-overview-20251025.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..258773f15548aed3b03b10bf971a8e7c21f41eab
+--- /dev/null
++++ b/_docs/project-overview-20251025.md
+@@ -0,0 +1,23 @@
++# forMarin 概要メモ (2025-10-25)
++
++## リポジトリ概観
++- P2P チャット & 無音ビデオ通話アプリ（README.md 参照）。
++- `forMarin/Controllers` に CloudKit / P2P / 同期管理の主要ロジック、`Views` に SwiftUI 画面群。
++- CKSyncEngine ベースの最新実装と、"legacy" と名付けられた旧実装の同居が散見される。
++
++## 今回の調査と変更
++- `OfflineManager`（`forMarin/Controllers/OfflineManager.swift`）で OS バージョン判定とキュー統計更新の重複を整理し、可読性を向上。
++- NWPath から接続種別を求める分岐も簡素化し、ログ出力が常に最新キュー件数を参照するよう統一。
++
++## 気になる実装メモ
++1. `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に "Schema creation flag" コメントが残るが旗本体や設定処理が存在せず、不要なレガシー記述の可能性。
++2. 同ファイル `:723-744` で必須フィールド欠落時に `CloudKitChatManager.shared.performCompleteReset` を即実行するガード（`hasTriggeredLegacyReset`）があり、誤検出時でも全リセットされる恐れ。判定ロジックの検証やリカバリ方針の明文化が必要そう。
++3. `forMarin/Controllers/UserIDManager.swift:52-108` では "CloudKit必須" としつつ `LegacyDeviceID` を `UserDefaults` に常時書き戻しており、不要な一時データが残存する。旧デバイス ID 運用を継続するなら仕様化、不要なら削除対象候補。
++
++## 追加要件として検討したい項目
++- iOS 17 未満を公式にサポートしないか（CKSyncEngine を利用する各機能で明確化すると実装が単純化）。
++- CloudKit リセット系の自動実行条件とログ出力フォーマットを仕様化し、リモートサポート時に誤操作を避ける仕組みを設ける。
++- Legacy 移行フローが完了済みかを telemetry/log で追跡できるよう、成功フラグと最終実施日時を集計する仕組みがあると便利。
++
++## MCP 利用状況
++- DeepWiki / Serena などの MCP サーバーはこの環境で検出できなかったため、ローカルリポジトリ探索で代替。
+diff --git a/forMarin/Controllers/OfflineManager.swift b/forMarin/Controllers/OfflineManager.swift
+index d30c8b9868f611b3b9561ffabb44c3ffc235eb37..730bdeadb106d916a3afc54ae7fdf0b350308bc2
+--- a/forMarin/Controllers/OfflineManager.swift
++++ b/forMarin/Controllers/OfflineManager.swift
+@@ -42,35 +42,32 @@
+     // MARK: - Queue Management (Engine委譲)
+ 
+     func queueMessage(_ message: Message) {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.queueMessage(message)
+-                if let path = message.assetPath {
+-                    await CKSyncEngineManager.shared.queueAttachment(
+-                        messageRecordName: message.id.uuidString,
+-                        roomID: message.roomID,
+-                        localFileURL: URL(fileURLWithPath: path)
+-                    )
+-                }
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                self.queuedMessagesCount = stats.total
+-                log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(stats.total)", category: "OfflineManager")
+-                if self.isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.queueMessage(message)
++            if let path = message.assetPath {
++                await CKSyncEngineManager.shared.queueAttachment(
++                    messageRecordName: message.id.uuidString,
++                    roomID: message.roomID,
++                    localFileURL: URL(fileURLWithPath: path)
++                )
+             }
+-        } else {
+-            log("CKSyncEngine unavailable on this OS. Skipping queue.", category: "OfflineManager")
++            await updateQueuedMessagesCount()
++            log("[Engine] Queued message to CKSyncEngine: id=\(message.id) pending=\(queuedMessagesCount)", category: "OfflineManager")
++            if isOnline { await CKSyncEngineManager.shared.kickSyncNow() }
+         }
+     }
+     
+     func processOfflineQueue() {
+-        if #available(iOS 17.0, *) {
+-            guard isOnline else { return }
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.kickSyncNow()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Kicked sync. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *), isOnline else { return }
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.kickSyncNow()
++            await updateQueuedMessagesCount()
++            log("[Engine] Kicked sync. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -79,13 +76,15 @@
+     // MARK: - Public API
+     
+     func clearQueue() {
+-        if #available(iOS 17.0, *) {
+-            Task { @MainActor in
+-                await CKSyncEngineManager.shared.resetEngines()
+-                let stats = await CKSyncEngineManager.shared.pendingStats()
+-                queuedMessagesCount = stats.total
+-                log("[Engine] Reset engines. pending=\(stats.total)", category: "OfflineManager")
+-            }
++        guard #available(iOS 17.0, *) else {
++            log("CKSyncEngine unavailable on this OS. Skipping queue reset.", category: "OfflineManager")
++            return
++        }
++
++        Task { @MainActor in
++            await CKSyncEngineManager.shared.resetEngines()
++            await updateQueuedMessagesCount()
++            log("[Engine] Reset engines. pending=\(queuedMessagesCount)", category: "OfflineManager")
+         }
+     }
+     
+@@ -113,21 +112,30 @@
+     
+     func getConnectionType() -> String {
+         let path = monitor.currentPath
+-        
+-        if path.usesInterfaceType(.wifi) {
+-            return "WiFi"
+-        } else if path.usesInterfaceType(.cellular) {
+-            return "Cellular"
+-        } else if path.usesInterfaceType(.wiredEthernet) {
+-            return "Ethernet"
+-        } else {
+-            return "Unknown"
++
++        let interfaces: [(NWInterface.InterfaceType, String)] = [
++            (.wifi, "WiFi"),
++            (.cellular, "Cellular"),
++            (.wiredEthernet, "Ethernet")
++        ]
++
++        if let matched = interfaces.first(where: { path.usesInterfaceType($0.0) }) {
++            return matched.1
+         }
++        return "Unknown"
+     }
+     
+     deinit {
+         monitor.cancel()
+     }
++
++    // MARK: - Helpers
++
++    @MainActor
++    private func updateQueuedMessagesCount() async {
++        let stats = await CKSyncEngineManager.shared.pendingStats()
++        queuedMessagesCount = stats.total
++    }
+ }
+ 
+ // MARK: - Supporting Types
+
+tokens used
+113,687
+**実施内容**
+- `forMarin/Controllers/OfflineManager.swift:44-138` に guard ベースの iOS 17 判定を導入し、CKSyncEngine 呼び出し毎に重複していた pending 件数取得ロジックを `updateQueuedMessagesCount()` に集約。ネストを浅くしつつログでも常に最新件数を参照できるよう整理し、`getConnectionType()` も候補リスト走査で読みやすくしました。
+- `_docs/project-overview-20251025.md` を新規作成し、リポジトリ概要・今回の変更・レガシー実装修正候補・追加要件案・MCP 未利用理由（DeepWiki/Serena がこの環境で検出できなかったため手動調査に切替）を記録しました。
+
+**検証**
+- 実行せず：Xcode プロジェクトであり小規模リファクタのみのため、動作確認は未実施（ビルド手順指定なし）。
+
+**気になった実装・要件追加案**
+- `forMarin/Controllers/MessageSyncPipeline.swift:89-100` に “Schema creation flag” コメントだけが残っており、実体や切替処理が欠落。不要なレガシー記述なら削除、必要なら公式なフラグ管理仕様を追加する要件化が必要そうです。
+- `forMarin/Controllers/MessageSyncPipeline.swift:723-744` では必須フィールド欠落検出時に `performCompleteReset` を即実行（`hasTriggeredLegacyReset` で 1 度のみ）。誤検出でも全データ初期化されるため、判定条件やフォールバックを仕様として固定する追加要件を検討したいです。
+- `forMarin/Controllers/UserIDManager.swift:52-108` は CloudKit 必須方針を掲げつつ、毎回 `LegacyDeviceID` を `UserDefaults` に書き戻すレガシー移行コードが残存。Legacy ID を今後も参照するのか、完全削除するのかを正式な要件として決めると実装がすっきりします。
+- CKSyncEngine 依存箇所（例: `forMarin/Controllers/OfflineManager.swift:44-102`）は実質 iOS 17 以上前提なので、サポート OS を公式に 17+ と定義する要件を追加するとガードやログ方針をさらに簡略化できます。
+
+**その他**
+- DeepWiki / Serena などの MCP サーバーは `list_mcp_resources` で検出できず、指示に従い可能な限りローカル探索で代替しました。
+[codex/codexAutoPR-main-20251025-191313 759a1d4] **実施内容**
+ 2 files changed, 71 insertions(+), 40 deletions(-)
+ create mode 100644 _docs/project-overview-20251025.md
+remote: 
+remote: Create a pull request for 'codex/codexAutoPR-main-20251025-191313' on GitHub by visiting:        
+remote:      https://github.com/2001Y/app-4-marin/pull/new/codex/codexAutoPR-main-20251025-191313        
+remote: 
+To https://github.com/2001Y/app-4-marin.git
+ * [new branch]      codex/codexAutoPR-main-20251025-191313 -> codex/codexAutoPR-main-20251025-191313
+branch 'codex/codexAutoPR-main-20251025-191313' set up to track 'origin/codex/codexAutoPR-main-20251025-191313'.
+sed: 1: "s#(git@|https?://)[^/:] ...": RE error: repetition-operator operand invalid
+https://github.com/2001Y/app-4-marin/pull/3
+PR opened for https://github.com/2001Y/app-4-marin.git: **実施内容**
+rm -rf /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-191313
+
+
+--- Cleaning up (trap) ---
+=== END 2025-10-25 10:18:20 UTC ===

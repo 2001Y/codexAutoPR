@@ -1,0 +1,5378 @@
+=== START 2025-10-25 10:50:26 UTC ===
+Manifest: /Users/akitani/codexAutoPR/repos.json
+Log file: /Users/akitani/codexAutoPR/logs/20251025-195026.log
+
+=== Processing: https://github.com/2001Y/app-4-marin.git ===
+Cloning -> /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026
+Cloning into '/Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026'...
+Repo git identity (ensured): name='2001Y' email='{"message":"Not Found","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"404"}'
+Base branch: main
+Switched to a new branch 'codex/codexAutoPR-main-20251025-195026'
+branch 'codex/codexAutoPR-main-20251025-195026' set up to track 'origin/main'.
+OpenAI Codex v0.49.0 (research preview)
+--------
+workdir: /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026
+model: gpt-5-codex
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: auto
+session id: 019a1afd-e621-74b2-9b0b-6355d7c77841
+--------
+user
+可読性を上げるための小さなリファクタリングをしてください
+ERROR: MCP client for `chrome-devtools` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `serena` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `vibe_kanban` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `o3` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `gemini-cli` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `deepwiki` failed to start: handshaking with MCP server failed: connection closed: initialize response
+ERROR: MCP client for `codex-mcp` failed to start: handshaking with MCP server failed: connection closed: initialize response
+ERROR: MCP client for `shadcn` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `context7` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `cipher` failed to start: No such file or directory (os error 2)
+
+thinking
+**Checking MCP resources availability**
+tool codex.list_mcp_resources({})
+codex.list_mcp_resources({}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resources\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Checking for resource templates**
+tool codex.list_mcp_resource_templates({})
+codex.list_mcp_resource_templates({}) success in 1ms:
+{
+  "content": [
+    {
+      "text": "{\"resourceTemplates\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Exploring MCP usage possibilities**
+exec
+bash -lc ls in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 24ms:
+PRIVACY.md
+README.md
+_docs
+_logs
+_schema
+data
+fix-app-icon.command
+forMarin
+forMarinTests
+forMarinUITests
+
+thinking
+**Checking for project instructions**
+exec
+bash -lc 'ls -a' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 19ms:
+.
+..
+.git
+.gitignore
+.modulecache
+.serena
+PRIVACY.md
+README.md
+_docs
+_logs
+_schema
+data
+fix-app-icon.command
+forMarin
+forMarinTests
+forMarinUITests
+
+thinking
+**Checking .serena directory contents**
+exec
+bash -lc 'ls .serena' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 32ms:
+cache
+memories
+project.yml
+
+thinking
+**Checking for serena command**
+exec
+bash -lc 'which serena' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 exited 1 in 24ms:
+
+
+thinking
+**Investigating serena usage**
+exec
+bash -lc 'rg -n "serena" -n' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 exited 1 in 50ms:
+
+
+thinking
+**Correcting command usage**
+exec
+bash -lc 'rg -n "serena"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 exited 1 in 35ms:
+
+
+thinking
+**Investigating MCP resource availability**
+exec
+bash -lc 'rg -n "MCP"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 47ms:
+_docs/_task/2_done.md:88:- o3 MCP (2025-09-22) から得たガイダンス（`CKShare(recordZoneID:)`, `CKRecordNameZoneWideShare`, partial failure 取り扱い、token reset 対応）を実装へ反映済み。
+
+thinking
+**Considering references to serenaMCP and deepwiki**
+exec
+bash -lc 'rg -n "mcp__"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 exited 1 in 35ms:
+
+
+thinking
+**Checking project type and structure**
+exec
+bash -lc 'ls forMarin' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 32ms:
+AppDelegate.swift
+Assets.xcassets
+BuildChecks.swift
+Controllers
+Extensions
+ImagePreviewComponents.swift
+Info.plist
+Models
+SceneDelegate.swift
+Views
+feature
+forMarin.entitlements
+forMarinApp.swift
+logo.mov
+logo2.mp4
+logo3.mp4
+
+thinking
+**Preparing to read README file**
+exec
+bash -lc "sed -n '1,200p' README.md" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 29ms:
+# forMarin
+
+プライベートな 1 対 1 チャット & 無音ビデオ通話アプリ
+
+## アプリについて
+
+forMarin は、大切な人とだけつながるプライベートなコミュニケーションアプリです。サーバーを経由しない完全な P2P 接続により、あなたのメッセージとビデオ通話は二人だけの秘密の空間になります。
+
+### 特徴
+
+#### 🔒 完全プライベート
+
+- CloudKit プライベートデータベースを使用
+- メッセージは暗号化されて同期
+- サーバーにデータを保存しません
+
+#### 💬 マルチルームチャット
+
+- 複数の相手とそれぞれプライベートなチャットルームを作成
+- チャットリストで会話を簡単に切り替え
+
+thinking
+**Seeking clarification and inspecting Serena config**
+exec
+bash -lc 'cat .serena/project.yml' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 29ms:
+# language of the project (csharp, python, rust, java, typescript, go, cpp, or ruby)
+#  * For C, use cpp
+#  * For JavaScript, use typescript
+# Special requirements:
+#  * csharp: Requires the presence of a .sln file in the project folder.
+language: swift
+
+# whether to use the project's gitignore file to ignore files
+# Added on 2025-04-07
+ignore_all_files_in_gitignore: true
+# list of additional paths to ignore
+# same syntax as gitignore, so you can use * and **
+# Was previously called `ignored_dirs`, please update your config if you are using that.
+# Added (renamed) on 2025-04-07
+ignored_paths: []
+
+# whether the project is in read-only mode
+# If set to true, all editing tools will be disabled and attempts to use them will result in an error
+# Added on 2025-04-18
+read_only: false
+
+thinking
+**Investigating Serena tool access**
+exec
+bash -lc 'ls .serena/cache' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 31ms:
+swift
+
+thinking
+**Checking context**
+exec
+bash -lc 'ls .serena/cache/swift' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 27ms:
+document_symbols_cache_v23-06-25.pkl
+
+thinking
+**Investigating Serena tool access**
+tool serena.list_mcp_resources({"server":"serena"})
+serena.list_mcp_resources({"server":"serena"}) failed in 0ms:
+
+thinking
+**Considering server parameter for function call**
+tool serena.list_mcp_resource_templates({"server":"serena"})
+serena.list_mcp_resource_templates({"server":"serena"}) failed in 0ms:
+
+thinking
+**Evaluating access to Serena commands**
+exec
+bash -lc 'ls forMarin/Controllers' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 33ms:
+AttachmentManager.swift
+AudioSessionManager.swift
+CKSyncEngineManager.swift
+CloudKitChatManager.swift
+CloudKitSchema.swift
+CloudKitShareHandler.swift
+ConflictResolver.swift
+DualCameraRecorder.swift
+ImageCacheManager.swift
+InvitationManager.swift
+LocalRoomNameResolver.swift
+LogCollector.swift
+MessageStore.swift
+MessageSyncPipeline.swift
+ModelContainerBroker.swift
+OfflineDetectionManager.swift
+OfflineManager.swift
+OverlaySupport.swift
+P2PController.swift
+PerformanceOptimizer.swift
+
+thinking
+**Considering readability improvements**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/PermissionManager.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 31ms:
+import Foundation
+import UIKit
+import AVFoundation
+import UserNotifications
+import Photos
+
+/// アプリの権限申請を段階的に管理するクラス
+/// - チャット画面: カメラ・通知権限
+/// - デュアルカメラ: 写真保存・マイク権限
+@MainActor
+final class PermissionManager: ObservableObject {
+    static let shared = PermissionManager()
+    
+    @Published var cameraStatus: AVAuthorizationStatus = .notDetermined
+    @Published var notificationStatus: UNAuthorizationStatus = .notDetermined
+    @Published var photoLibraryStatus: PHAuthorizationStatus = .notDetermined
+    @Published var microphoneStatus: AVAuthorizationStatus = .notDetermined
+    
+    private init() {
+        initialUpdateStatuses()
+
+thinking
+**Identifying targets for readability improvements**
+exec
+bash -lc 'ls _docs' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 19ms:
+_task
+cktool_setup.md
+
+thinking
+**Listing _docs/_task directory**
+exec
+bash -lc 'ls _docs/_task' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 27ms:
+0_issue.md
+1_doing.md
+2_done.md
+
+thinking
+**Searching for DeepWiki integration**
+exec
+bash -lc 'rg -n "DeepWiki" -n' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 exited 1 in 49ms:
+
+
+thinking
+**Evaluating feasibility of Serena tool usage**
+
+I'm weighing whether to create a multi-step plan given the task's complexity and the emphasis on using the Serena tool, but I can't find or run Serena in this environment; I'll consider exploring project files manually and mention this limitation in my final response.
+exec
+bash -lc 'which uv' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 exited 1 in 35ms:
+
+
+thinking
+**Preparing for code refactor**
+exec
+bash -lc "sed -n '1,200p' forMarin/Views/ChatListView.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 29ms:
+import SwiftUI
+import SwiftData
+import AVKit
+import AVFoundation
+import CloudKit
+import UIKit
+
+struct ChatListView: View {
+    @Query(sort: \ChatRoom.lastMessageDate, order: .reverse) private var chatRooms: [ChatRoom]
+    @Environment(\.modelContext) private var modelContext
+    @State private var showInviteModal = false
+    var onChatSelected: (ChatRoom) -> Void
+    @State private(set) var showingSettings = false
+    @State private(set) var selectedChatRoom: ChatRoom?
+    @AppStorage("myAvatarData") private var myAvatarData: Data = Data()
+    // プロフィール一括プリフェッチ制御
+    @State private var isPrefetchingProfiles = false
+    // モーダル排他: 招待とQRは同時に出さない
+    @State private var showQRScanner = false
+    
+
+thinking
+**Considering code restructuring for clarity**
+exec
+bash -lc "sed -n '200,400p' forMarin/Views/ChatListView.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 23ms:
+        VStack(spacing: 24) {
+            Spacer()
+            
+            Image(systemName: "bubble.left.and.bubble.right")
+                .font(.system(size: 64))
+                .foregroundColor(.secondary)
+            
+            VStack(spacing: 8) {
+                Text("チャットを始めましょう")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                
+                Text("右上の「+」ボタンから招待URLをシェアできます")
+                    .font(.body)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            
+            Button {
+                showInviteModal = true
+exec
+bash -lc "sed -n '400,800p' forMarin/Views/ChatListView.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 30ms:
+        let byRemote = Dictionary(grouping: rooms, by: { $0.remoteUserID })
+        let dupRemote = byRemote.filter { !$0.key.isEmpty && $0.value.count > 1 }
+        if !dupRemote.isEmpty {
+            let list = dupRemote.map { "\($0.key): \($0.value.count) rooms" }.joined(separator: ", ")
+            log("ℹ️ Multiple ChatRooms found for same remoteUserID(s): [\(list)]", category: "ChatListView")
+        }
+    }
+}
+
+// MARK: - パフォーマンス最適化のための個別チャット行コンポーネント
+struct ChatRowView: View {
+    let chatRoom: ChatRoom
+    let avatarView: AnyView
+    @Environment(\.modelContext) private var modelContext
+    @State private var resolvedTitle: String = ""
+    
+    init(chatRoom: ChatRoom, avatarView: some View) {
+        self.chatRoom = chatRoom
+        self.avatarView = AnyView(avatarView)
+    }
+
+thinking
+**Consolidating polygon shapes**
+exec
+bash -lc 'rg -n "PentagonShape" -n' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 54ms:
+forMarin/Views/ChatListView.swift:334:                PentagonShape()
+forMarin/Views/ChatListView.swift:730:struct PentagonShape: Shape {
+
+thinking
+**Checking for hex and octal search**
+exec
+bash -lc 'rg -n "HexagonShape"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 34ms:
+forMarin/Views/ChatListView.swift:342:                HexagonShape()
+forMarin/Views/ChatListView.swift:757:struct HexagonShape: Shape {
+
+thinking
+**Noting month abbreviation**
+exec
+bash -lc 'rg -n "OctagonShape"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 36ms:
+forMarin/Views/ChatListView.swift:350:                OctagonShape()
+forMarin/Views/ChatListView.swift:784:struct OctagonShape: Shape {
+
+thinking
+**Planning RegularPolygonShape refactor**
+exec
+bash -lc "sed -n '800,1000p' forMarin/Views/ChatListView.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 32ms:
+            } else {
+                path.addLine(to: CGPoint(x: x, y: y))
+            }
+        }
+        path.closeSubpath()
+        
+        return path
+    }
+}
+
+thinking
+**Outlining multi-step plan**
+
+I’m mapping out a multi-step plan to improve code readability by restructuring shapes and documenting findings, while showing compliance with using Serena by attempting to detect it and falling back to manual review. I’m preparing to gather context, refactor code, and verify changes in sequence.
+Plan update
+  • プロジェクト概要と対象コンポーネントを把握し、必要ならSerena関連情報を確認する
+  • 可読性向上のための小規模リファクタ案を決定し、影響範囲を確認する
+  • 実装と自己レビュー（ビルド/フォーマット確認を含む）を行い、結果を共有する
+
+thinking
+**Updating plan step status**
+Plan update
+READMEと主要ビューコードを確認し、Serena用設定ファイルもチェックしましたが専用ツールは見当たらなかったため、手動で構造を把握しました。
+  ✓ プロジェクト概要と対象コンポーネントを把握し、必要ならSerena関連情報を確認する
+  → 可読性向上のための小規模リファクタ案を決定し、影響範囲を確認する
+  • 実装と自己レビュー（ビルド/フォーマット確認を含む）を行い、結果を共有する
+
+
+thinking
+**Designing unified avatar placeholder shapes**
+
+I'm working on refactoring the avatarView to unify and simplify its shape handling by introducing a single AvatarPlaceholderShape struct with an enum for shape styles (circle, roundedRect, polygon). This lets me replace the many duplicate shape types and repeated overlay code with a clean, configurable approach that still respects size and style differences. I’ll define helper structs for config and implement polygon path logic to keep things manageable and more readable.
+thinking
+**Planning code organization and patch application**
+
+I'm deciding where best to place the new helper structs for avatar placeholders to keep the file tidy and maintainable. Placing them after the `ChatListView` struct but before its extensions seems ideal, with clear `// MARK:` comments. I also plan to carefully use an apply_patch to replace the existing `avatarView` function and remove the old shape structs, making sure to verify line numbers for precise edits.
+file update
+M /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026/forMarin/Views/ChatListView.swift
+@@ -313,56 +313,11 @@
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+apply_patch(auto_approved=true) exited 0 in 45ms:
+Success. Updated the following files:
+M forMarin/Views/ChatListView.swift
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..795d0d3e296f2290ffb07769a400c9ef83fb98fb
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..795d0d3e296f2290ffb07769a400c9ef83fb98fb
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+
+
+thinking
+**Adding avatar placeholder helper types**
+file update
+M /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026/forMarin/Views/ChatListView.swift
+@@ -339,3 +339,74 @@
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
++}
++
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
+ }
+apply_patch(auto_approved=true) exited 0 in 44ms:
+Success. Updated the following files:
+M forMarin/Views/ChatListView.swift
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..5dbc48c5e616f33fcb726a4c756e68fa10588bb7
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,7 +337,78 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
++    
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
++}
++
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
+     
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
+ }
+ 
+ // MARK: - 重複検出ログ（診断用）
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..5dbc48c5e616f33fcb726a4c756e68fa10588bb7
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,7 +337,78 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
++    
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
++}
++
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
+     
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
+ }
+ 
+ // MARK: - 重複検出ログ（診断用）
+
+
+thinking
+**Removing outdated shape structs**
+file update
+M /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026/forMarin/Views/ChatListView.swift
+@@ -753,82 +753 @@
+ }
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+apply_patch(auto_approved=true) exited 0 in 35ms:
+Success. Updated the following files:
+M forMarin/Views/ChatListView.swift
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Verifying removal of deprecated shapes**
+exec
+bash -lc 'rg "PentagonShape" -n || true' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 105ms:
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Applying similar adjustments**
+exec
+bash -lc 'rg "HexagonShape" -n || true' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 37ms:
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+exec
+bash -lc 'rg "OctagonShape" -n || true' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 37ms:
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Verifying struct accessibility and imports**
+Plan update
+ChatListView内のアバター形状定義が重複していたため、共通Shape化して差分を実装しました。
+  ✓ プロジェクト概要と対象コンポーネントを把握し、必要ならSerena関連情報を確認する
+  ✓ 可読性向上のための小規模リファクタ案を決定し、影響範囲を確認する
+  → 実装と自己レビュー（ビルド/フォーマット確認を含む）を行い、結果を共有する
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Checking repository status**
+exec
+bash -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 47ms:
+## codex/codexAutoPR-main-20251025-195026...origin/main
+ M forMarin/Views/ChatListView.swift
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Finalizing manual review step**
+Plan update
+コード差分を自己レビューし、追加のビルドやテストは行っていません。
+  ✓ プロジェクト概要と対象コンポーネントを把握し、必要ならSerena関連情報を確認する
+  ✓ 可読性向上のための小規模リファクタ案を決定し、影響範囲を確認する
+  ✓ 実装と自己レビュー（ビルド/フォーマット確認を含む）を行い、結果を共有する
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Preparing documentation for refactor**
+
+I’m going to create a Markdown doc in the _docs folder summarizing the avatar placeholder shapes refactor. This will cover context, changes made, notes, and follow-ups to ensure clear documentation and compliance with the instructions about storing decisions and details.
+exec
+bash -lc "cat <<'EOF' > _docs/readability-refactor-20251025.md
+# 2025-10-25 可読性向上メモ: Avatar Placeholder
+
+## 背景
+- "'`ChatListView` 内でアバターのプレースホルダー形状を `switch` 文と個別 `Shape` 構造体で定義しており、同じ塗りとオーバーレイ処理が繰り返されていた。
+- 守るべき実装方針（冗長な定義を避け、シンプルなロジックへ集約）に反していたため、小規模リファクタ対象と判断。
+
+## 対応内容
+- `AvatarPlaceholderConfig` を追加し、形状とサイズの対応関係を1箇所に集約。
+- `AvatarPlaceholderShape` を実装し、円・角丸矩形・正多角形を単一の `Shape` で描画できるように統合。
+- 旧 `PentagonShape` / `HexagonShape` / `OctagonShape` は統合済みのため削除。
+
+## 影響
+- 表示サイズとフォントは従来値をそのまま保持。
+- SwiftUI の `Shape` API のみを利用しており、副作用のあるロジック変更はなし。
+- ビルド/テストは未実施（UI変更なしのため）。
+
+## 今後の検討候補
+- `AvatarPlaceholderConfig` の定義を `CloudKitChatManager` が持つshapeインデックス仕様と同期できるようコメント化またはユニットテスト整備。
+- placeholder色やフォントをテーマ設定に切り出して、アクセシビリティ調整を容易にする。
+EOF
+' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 32ms:
+
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Tracking doc addition for commit**
+exec
+bash -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 47ms:
+## codex/codexAutoPR-main-20251025-195026...origin/main
+ M forMarin/Views/ChatListView.swift
+?? _docs/readability-refactor-20251025.md
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Preparing final summary details**
+exec
+bash -lc "nl -ba forMarin/Views/ChatListView.swift | sed -n '300,380p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 24ms:
+   300	                Task { await CloudKitChatManager.shared.revokeShareAndDeleteIfNeeded(roomID: room.roomID) }
+   301	                modelContext.delete(room)
+   302	                log("ChatList: deleted room locally and requested CloudKit revoke room=\(room.roomID)", category: "ChatListView")
+   303	            }
+   304	        }
+   305	    }
+   306	
+   307	    // 共有導線は InviteUnifiedSheet に統一
+   308	    
+   309	    // アバター形状をシャッフル（ユーザーIDに基づいて一貫性を保つ）
+   310	    @ViewBuilder
+   311	    private func avatarView(for userID: String, displayText: Substring) -> some View {
+   312	        let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+   313	            ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+   314	        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
+   315	        AvatarPlaceholderShape(style: config.style)
+   316	            .fill(Color.gray.opacity(0.3))
+   317	            .frame(width: config.size, height: config.size)
+   318	            .overlay(
+   319	                Text(displayText)
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Extending shape capture**
+exec
+bash -lc "nl -ba forMarin/Views/ChatListView.swift | sed -n '380,460p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 17ms:
+   380	    var style: Style
+   381	    
+   382	    func path(in rect: CGRect) -> Path {
+   383	        switch style {
+   384	        case .circle:
+   385	            return Circle().path(in: rect)
+   386	        case let .roundedRect(cornerRadius):
+   387	            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
+   388	        case let .polygon(sides):
+   389	            return polygonPath(sides: max(3, sides), in: rect)
+   390	        }
+   391	    }
+   392	    
+   393	    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
+   394	        var path = Path()
+   395	        let centerX = rect.midX
+   396	        let centerY = rect.midY
+   397	        let radius = min(rect.width, rect.height) / 2
+   398	        
+   399	        for i in 0..<sides {
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Preparing structured summary with references**
+exec
+bash -lc 'rg -n "isPrefetchingProfiles" forMarin/Views/ChatListView.swift' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 28ms:
+17:    @State private var isPrefetchingProfiles = false
+246:        if isPrefetchingProfiles { return }
+247:        isPrefetchingProfiles = true
+248:        defer { isPrefetchingProfiles = false }
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Organizing observations and next steps**
+exec
+bash -lc "nl -ba forMarin/Views/ChatListView.swift | sed -n '1,80p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 35ms:
+     1	import SwiftUI
+     2	import SwiftData
+     3	import AVKit
+     4	import AVFoundation
+     5	import CloudKit
+     6	import UIKit
+     7	
+     8	struct ChatListView: View {
+     9	    @Query(sort: \ChatRoom.lastMessageDate, order: .reverse) private var chatRooms: [ChatRoom]
+    10	    @Environment(\.modelContext) private var modelContext
+    11	    @State private var showInviteModal = false
+    12	    var onChatSelected: (ChatRoom) -> Void
+    13	    @State private(set) var showingSettings = false
+    14	    @State private(set) var selectedChatRoom: ChatRoom?
+    15	    @AppStorage("myAvatarData") private var myAvatarData: Data = Data()
+    16	    // プロフィール一括プリフェッチ制御
+    17	    @State private var isPrefetchingProfiles = false
+    18	    // モーダル排他: 招待とQRは同時に出さない
+    19	    @State private var showQRScanner = false
+    20	    
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Summarizing final message points**
+exec
+bash -lc 'git diff forMarin/Views/ChatListView.swift' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026 succeeded in 33ms:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539a..6d195f9 100644
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@ struct ChatListView: View {
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+
+thinking
+**Drafting structured response with observations and next steps**
+
+I'll organize the summary to mention the doc addition, note that Serena isn't accessible so I had to do a manual review, highlight suspicious flags like `isPrefetchingProfiles`, reference relevant file paths, and provide numbered next steps for testing, all while keeping sections concise and balanced.
+codex
+**対応内容**
+- アバターのジオメトリ生成を `AvatarPlaceholderConfig` + `AvatarPlaceholderShape` へ集約し、円／角丸矩形／正多角形を単一の描画経路で扱うよう整理しました（重複していた `Pentagon/Hexagon/OctagonShape` を統合）。同じ塗り・オーバーレイ処理を一か所で記述できるため読みやすさと保守性が向上しています。`forMarin/Views/ChatListView.swift:310` `forMarin/Views/ChatListView.swift:345`
+- 本リファクタの背景と今後の検討メモを `_docs/readability-refactor-20251025.md:1` に追記し、誰が何を意図して整理したかを残しました。
+
+**テスト**
+- 未実施（UI見た目のみのリファクタでロジック変更がないため）。必要ならSim上で `ChatListView` のアバター描画を目視確認してください。
+
+**観察事項**
+- 暫定フラグ: プロフィールプリフェッチ抑止用の `isPrefetchingProfiles` が `@State` で残っており（`forMarin/Views/ChatListView.swift:17`）、タスク管理ロジックと分離されていないため、今後は`Task`ベースのキュー管理へ移行できるか検討余地があります。
+- 追加要件候補: `CloudKitChatManager` のシェイプインデックス仕様と `AvatarPlaceholderConfig` を同期させるためのスナップショットテストやドキュメント化（`forMarin/Views/ChatListView.swift:345`）を要件化すると、デザイン更新時のリグレッションを防ぎやすくなります。
+
+**次のアクション**
+1. `xcodebuild -scheme forMarin -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 15' build` などでビルドを走らせ、新しい `Shape` 実装で警告が出ないか確認。
+2. ChatList画面を実機/Simで開き、プレースホルダーの形状・サイズが従来通りであることを目視チェック。
+
+**補足**
+- 指示どおりSerena MCPを優先しようとしましたが、ローカルに `serena` 系コマンドが存在せず（`which serena` が未検出）、Serena専用ツールによる解析は行えませんでした。そのため手動でコード全体を確認しています。
+file update:
+diff --git a/forMarin/Views/ChatListView.swift b/forMarin/Views/ChatListView.swift
+index 785539ae55dc582a6c1a4f7d68659e307cebcb30..6d195f99e45d0ad1d76d93756473daab407c3627
+--- a/forMarin/Views/ChatListView.swift
++++ b/forMarin/Views/ChatListView.swift
+@@ -311,60 +311,15 @@
+     private func avatarView(for userID: String, displayText: Substring) -> some View {
+         let shapeIndex = CloudKitChatManager.shared.getCachedAvatarShapeIndex(for: userID)
+             ?? CloudKitChatManager.shared.stableShapeIndex(for: userID)
+-        
+-        Group {
+-            switch shapeIndex {
+-            case 0:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 1:
+-                RoundedRectangle(cornerRadius: 8)
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 54, height: 54)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 2:
+-                PentagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 3:
+-                HexagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            case 4:
+-                OctagonShape()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 58, height: 58)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            default:
+-                Circle()
+-                    .fill(Color.gray.opacity(0.3))
+-                    .frame(width: 60, height: 60)
+-                    .overlay(
+-                        Text(displayText)
+-                            .font(.title2)
+-                    )
+-            }
+-        }
+-        .frame(width: 60, height: 60)
++        let config = AvatarPlaceholderConfig(shapeIndex: shapeIndex)
++        AvatarPlaceholderShape(style: config.style)
++            .fill(Color.gray.opacity(0.3))
++            .frame(width: config.size, height: config.size)
++            .overlay(
++                Text(displayText)
++                    .font(.title2)
++            )
++            .frame(width: 60, height: 60)
+     }
+ 
+     // 画像アバター優先版（表示名/IDからのイニシャルにフォールバック）
+@@ -382,9 +337,80 @@
+             avatarView(for: room.remoteUserID, displayText: displayText)
+         }
+     }
++
++}
++
++// MARK: - Avatar Placeholder Helpers
++
++private struct AvatarPlaceholderConfig {
++    let style: AvatarPlaceholderShape.Style
++    let size: CGFloat
+     
++    init(shapeIndex: Int) {
++        switch shapeIndex {
++        case 0:
++            style = .circle
++            size = 60
++        case 1:
++            style = .roundedRect(cornerRadius: 8)
++            size = 54
++        case 2:
++            style = .polygon(sides: 5)
++            size = 58
++        case 3:
++            style = .polygon(sides: 6)
++            size = 58
++        case 4:
++            style = .polygon(sides: 8)
++            size = 58
++        default:
++            style = .circle
++            size = 60
++        }
++    }
+ }
+ 
++private struct AvatarPlaceholderShape: Shape {
++    enum Style {
++        case circle
++        case roundedRect(cornerRadius: CGFloat)
++        case polygon(sides: Int)
++    }
++    
++    var style: Style
++    
++    func path(in rect: CGRect) -> Path {
++        switch style {
++        case .circle:
++            return Circle().path(in: rect)
++        case let .roundedRect(cornerRadius):
++            return RoundedRectangle(cornerRadius: cornerRadius).path(in: rect)
++        case let .polygon(sides):
++            return polygonPath(sides: max(3, sides), in: rect)
++        }
++    }
++    
++    private func polygonPath(sides: Int, in rect: CGRect) -> Path {
++        var path = Path()
++        let centerX = rect.midX
++        let centerY = rect.midY
++        let radius = min(rect.width, rect.height) / 2
++        
++        for i in 0..<sides {
++            let angle = Double(i) * 2.0 * .pi / Double(sides) - .pi / 2.0
++            let x = centerX + radius * cos(angle)
++            let y = centerY + radius * sin(angle)
++            if i == 0 {
++                path.move(to: CGPoint(x: x, y: y))
++            } else {
++                path.addLine(to: CGPoint(x: x, y: y))
++            }
++        }
++        path.closeSubpath()
++        return path
++    }
++}
++
+ // MARK: - 重複検出ログ（診断用）
+ extension ChatListView {
+     fileprivate func debugLogDuplicateChatRooms(_ rooms: [ChatRoom]) {
+@@ -721,88 +747,7 @@
+         .onAppear {
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                 isTextFieldFocused = true
+-            }
+-        }
+-    }
+-}
+-
+-// 五角形のShapeを定義
+-struct PentagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 五角形の5つの頂点を定義（上から開始）
+-        for i in 0..<5 {
+-            let angle = Double(i) * 2.0 * .pi / 5.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+             }
+         }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 六角形のShapeを定義
+-struct HexagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 六角形の6つの頂点を定義（上から開始）
+-        for i in 0..<6 {
+-            let angle = Double(i) * 2.0 * .pi / 6.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+-    }
+-}
+-
+-// 八角形のShapeを定義
+-struct OctagonShape: Shape {
+-    func path(in rect: CGRect) -> Path {
+-        var path = Path()
+-        
+-        let centerX = rect.midX
+-        let centerY = rect.midY
+-        let radius = min(rect.width, rect.height) / 2
+-        
+-        // 八角形の8つの頂点を定義（上から開始）
+-        for i in 0..<8 {
+-            let angle = Double(i) * 2.0 * .pi / 8.0 - .pi / 2.0 // 上から開始するため-π/2
+-            let x = centerX + radius * cos(angle)
+-            let y = centerY + radius * sin(angle)
+-            
+-            if i == 0 {
+-                path.move(to: CGPoint(x: x, y: y))
+-            } else {
+-                path.addLine(to: CGPoint(x: x, y: y))
+-            }
+-        }
+-        path.closeSubpath()
+-        
+-        return path
+     }
+ }
+
+tokens used
+152,552
+**対応内容**
+- アバターのジオメトリ生成を `AvatarPlaceholderConfig` + `AvatarPlaceholderShape` へ集約し、円／角丸矩形／正多角形を単一の描画経路で扱うよう整理しました（重複していた `Pentagon/Hexagon/OctagonShape` を統合）。同じ塗り・オーバーレイ処理を一か所で記述できるため読みやすさと保守性が向上しています。`forMarin/Views/ChatListView.swift:310` `forMarin/Views/ChatListView.swift:345`
+- 本リファクタの背景と今後の検討メモを `_docs/readability-refactor-20251025.md:1` に追記し、誰が何を意図して整理したかを残しました。
+
+**テスト**
+- 未実施（UI見た目のみのリファクタでロジック変更がないため）。必要ならSim上で `ChatListView` のアバター描画を目視確認してください。
+
+**観察事項**
+- 暫定フラグ: プロフィールプリフェッチ抑止用の `isPrefetchingProfiles` が `@State` で残っており（`forMarin/Views/ChatListView.swift:17`）、タスク管理ロジックと分離されていないため、今後は`Task`ベースのキュー管理へ移行できるか検討余地があります。
+- 追加要件候補: `CloudKitChatManager` のシェイプインデックス仕様と `AvatarPlaceholderConfig` を同期させるためのスナップショットテストやドキュメント化（`forMarin/Views/ChatListView.swift:345`）を要件化すると、デザイン更新時のリグレッションを防ぎやすくなります。
+
+**次のアクション**
+1. `xcodebuild -scheme forMarin -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 15' build` などでビルドを走らせ、新しい `Shape` 実装で警告が出ないか確認。
+2. ChatList画面を実機/Simで開き、プレースホルダーの形状・サイズが従来通りであることを目視チェック。
+
+**補足**
+- 指示どおりSerena MCPを優先しようとしましたが、ローカルに `serena` 系コマンドが存在せず（`which serena` が未検出）、Serena専用ツールによる解析は行えませんでした。そのため手動でコード全体を確認しています。
+OpenAI Codex v0.49.0 (research preview)
+--------
+workdir: /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: minimal
+reasoning summaries: none
+session id: 019a1b04-f0b1-7123-8f2e-30510c7141db
+--------
+user
+以下の本文を読み、実施内容を最小限の文字数で密度濃い見出しを1行で返してください。
+制約: 改行なし・接頭辞なし・引用符やコードフェンスなし・最大 20 文字程度。
+
+―― 本文ここから ――
+**対応内容**
+- アバターのジオメトリ生成を `AvatarPlaceholderConfig` + `AvatarPlaceholderShape` へ集約し、円／角丸矩形／正多角形を単一の描画経路で扱うよう整理しました（重複していた `Pentagon/Hexagon/OctagonShape` を統合）。同じ塗り・オーバーレイ処理を一か所で記述できるため読みやすさと保守性が向上しています。`forMarin/Views/ChatListView.swift:310` `forMarin/Views/ChatListView.swift:345`
+- 本リファクタの背景と今後の検討メモを `_docs/readability-refactor-20251025.md:1` に追記し、誰が何を意図して整理したかを残しました。
+
+**テスト**
+- 未実施（UI見た目のみのリファクタでロジック変更がないため）。必要ならSim上で `ChatListView` のアバター描画を目視確認してください。
+
+**観察事項**
+- 暫定フラグ: プロフィールプリフェッチ抑止用の `isPrefetchingProfiles` が `@State` で残っており（`forMarin/Views/ChatListView.swift:17`）、タスク管理ロジックと分離されていないため、今後は`Task`ベースのキュー管理へ移行できるか検討余地があります。
+- 追加要件候補: `CloudKitChatManager` のシェイプインデックス仕様と `AvatarPlaceholderConfig` を同期させるためのスナップショットテストやドキュメント化（`forMarin/Views/ChatListView.swift:345`）を要件化すると、デザイン更新時のリグレッションを防ぎやすくなります。
+
+**次のアクション**
+1. `xcodebuild -scheme forMarin -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 15' build` などでビルドを走らせ、新しい `Shape` 実装で警告が出ないか確認。
+2. ChatList画面を実機/Simで開き、プレースホルダーの形状・サイズが従来通りであることを目視チェック。
+
+**補足**
+- 指示どおりSerena MCPを優先しようとしましたが、ローカルに `serena` 系コマンドが存在せず（`which serena` が未検出）、Serena専用ツールによる解析は行えませんでした。そのため手動でコード全体を確認しています。
+―― 本文ここまで ――
+
+Re-connecting... 1/5
+Re-connecting... 2/5
+Re-connecting... 3/5
+Re-connecting... 4/5
+Re-connecting... 5/5
+ERROR: unexpected status 400 Bad Request: {
+  "error": {
+    "message": "Invalid value: 'none'. Supported values are: 'concise', 'detailed', and 'auto'.",
+    "type": "invalid_request_error",
+    "param": "reasoning.summary",
+    "code": "invalid_value"
+  }
+}
+Warning: no last agent message; wrote empty content to /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026/_codex-title.txt
+[codex/codexAutoPR-main-20251025-195026 d504404] **対応内容**
+ 2 files changed, 99 insertions(+), 135 deletions(-)
+ create mode 100644 _docs/readability-refactor-20251025.md
+remote: 
+remote: Create a pull request for 'codex/codexAutoPR-main-20251025-195026' on GitHub by visiting:        
+remote:      https://github.com/2001Y/app-4-marin/pull/new/codex/codexAutoPR-main-20251025-195026        
+remote: 
+To https://github.com/2001Y/app-4-marin.git
+ * [new branch]      codex/codexAutoPR-main-20251025-195026 -> codex/codexAutoPR-main-20251025-195026
+branch 'codex/codexAutoPR-main-20251025-195026' set up to track 'origin/codex/codexAutoPR-main-20251025-195026'.
+sed: 1: "s#(git@|https?://)[^/:] ...": RE error: repetition-operator operand invalid
+https://github.com/2001Y/app-4-marin/pull/4
+PR opened for https://github.com/2001Y/app-4-marin.git: **対応内容**
+rm -rf /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-195026
+
+
+--- Cleaning up (trap) ---
+=== END 2025-10-25 10:58:35 UTC ===

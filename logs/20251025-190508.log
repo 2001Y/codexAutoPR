@@ -1,0 +1,607 @@
+=== START 2025-10-25 10:05:08 UTC ===
+Manifest: /Users/akitani/codexAutoPR/repos.json
+Log file: /Users/akitani/codexAutoPR/logs/20251025-190508.log
+
+Versions:
+git version 2.39.5 (Apple Git-154)
+gh version 2.82.1 (2025-10-22)
+https://github.com/cli/cli/releases/tag/v2.82.1
+jq-1.8.1
+codex-cli 0.49.0
+
+=== Processing: https://github.com/2001Y/app-4-marin.git ===
+Cloning -> /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508
+Cloning into '/Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508'...
+Repo git identity (ensured): name='2001Y' email='{"message":"Not Found","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"404"}'
+Base branch: main
+Switched to a new branch 'codex/codexAutoPR-main-20251025-190508'
+branch 'codex/codexAutoPR-main-20251025-190508' set up to track 'origin/main'.
+Running Codex...
+OpenAI Codex v0.49.0 (research preview)
+--------
+workdir: /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508
+model: gpt-5-codex
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: auto
+session id: 019a1ad4-6528-7ea3-84e8-c121e4826a0b
+--------
+user
+可読性を上げるための小さなリファクタリングをしてください
+ERROR: MCP client for `codex-mcp` failed to start: handshaking with MCP server failed: Send message error Transport [rmcp::transport::child_process::TokioChildProcess] error: Broken pipe (os error 32), when send initialize request
+ERROR: MCP client for `serena` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `context7` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `o3` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `gemini-cli` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `shadcn` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `cipher` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `deepwiki` failed to start: handshaking with MCP server failed: connection closed: initialize response
+ERROR: MCP client for `vibe_kanban` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `chrome-devtools` failed to start: No such file or directory (os error 2)
+
+thinking
+**Clarifying project overview tools**
+tool codex.list_mcp_resources({})
+codex.list_mcp_resources({}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resources\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Checking for available servers**
+tool codex.list_mcp_resource_templates({})
+codex.list_mcp_resource_templates({}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resourceTemplates\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Investigating serena environment access**
+tool serena.list_mcp_resources({"server":"serena"})
+serena.list_mcp_resources({"server":"serena"}) failed in 0ms:
+
+thinking
+**Considering missing external resources**
+tool mcp__serena.list_mcp_resources({"server":"mcp__serena"})
+mcp__serena.list_mcp_resources({"server":"mcp__serena"}) failed in 0ms:
+
+thinking
+**Listing repository contents**
+exec
+/bin/zsh -lc ls in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 19ms:
+PRIVACY.md
+README.md
+_codex-output.txt
+_docs
+_logs
+_schema
+data
+fix-app-icon.command
+forMarin
+forMarinTests
+forMarinUITests
+
+thinking
+**Searching for serena tools**
+exec
+/bin/zsh -lc 'rg -n "serena"' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 exited 1 in 38ms:
+
+
+thinking
+**Checking for 'serena' in documentation and logs**
+exec
+/bin/zsh -lc 'ls _docs' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 31ms:
+_task
+cktool_setup.md
+
+thinking
+**Inspecting _task variable**
+exec
+/bin/zsh -lc 'ls _task' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 exited 1 in 31ms:
+ls: _task: No such file or directory
+
+thinking
+**Checking for hidden directories in _docs**
+exec
+/bin/zsh -lc 'ls -a _docs' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 17ms:
+.
+..
+_task
+cktool_setup.md
+
+thinking
+**Checking for _docs/_task directory**
+exec
+/bin/zsh -lc 'ls _docs/_task' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 16ms:
+0_issue.md
+1_doing.md
+2_done.md
+
+thinking
+**Investigating project type via README**
+exec
+/bin/zsh -lc "sed -n '1,200p' README.md" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 33ms:
+# forMarin
+
+プライベートな 1 対 1 チャット & 無音ビデオ通話アプリ
+
+## アプリについて
+
+forMarin は、大切な人とだけつながるプライベートなコミュニケーションアプリです。サーバーを経由しない完全な P2P 接続により、あなたのメッセージとビデオ通話は二人だけの秘密の空間になります。
+
+### 特徴
+
+#### 🔒 完全プライベート
+
+- CloudKit プライベートデータベースを使用
+- メッセージは暗号化されて同期
+- サーバーにデータを保存しません
+
+#### 💬 マルチルームチャット
+
+- 複数の相手とそれぞれプライベートなチャットルームを作成
+- チャットリストで会話を簡単に切り替え
+
+thinking
+**Checking for Serena and project files**
+exec
+/bin/zsh -lc 'ls forMarin' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 28ms:
+AppDelegate.swift
+Assets.xcassets
+BuildChecks.swift
+Controllers
+Extensions
+ImagePreviewComponents.swift
+Info.plist
+Models
+SceneDelegate.swift
+Views
+feature
+forMarin.entitlements
+forMarinApp.swift
+logo.mov
+logo2.mp4
+logo3.mp4
+
+thinking
+**Preparing for refactor by gathering context**
+exec
+/bin/zsh -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 56ms:
+## codex/codexAutoPR-main-20251025-190508...origin/main
+?? _codex-output.txt
+
+thinking
+**Exploring code for readability improvements**
+exec
+/bin/zsh -lc "sed -n '1,160p' _docs/_task/1_doing.md" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 17ms:
+# Doing / In-Flight Plan
+
+現在進行中のタスクはありません。（2025-09-22 更新）
+
+thinking
+**Checking task documentation**
+exec
+/bin/zsh -lc "sed -n '1,200p' _docs/_task/0_issue.md" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 28ms:
+# Issue Backlog (as of 2025-09-22)
+
+## CloudKit Logging & Observability
+
+- ログカテゴリを `account / zone / share / subs / push / sync / error` へ再編し、`OSLog` / `LogCollector` のサインポスト整備をまだ実施していない。push 到達遅延 (`latency_ms`)、`CKSyncEngine` イベント、BG タスクのステータスを一貫したカテゴリで出力できるようヘルパを追加する必要がある。
+- `CloudKitChatManager` のログカテゴリ最適化（特に `share` / `zone` の詳細ログ削減）と本番向けフィルタリングポリシーを策定する。
+
+## CloudKit 招待リテンション
+
+- 未承諾ゾーンを 7 日でクリーンアップするポリシーは実装済みだが、実機での定期確認手順と QA ケースが未策定。`performInviteMaintenance` の削除対象（roomID / shareID）をログ化し、`modelContext.fetch` で SwiftData 側の整合性を確認するチェックリストとダッシュボードを用意する。
+- 受理（accepted）0 件かつ retention 経過の共有は CKShare を削除（`unknownItem` は成功扱い）。受理が 1 件でもある共有は保持する。
+
+## PiP / P2P 追加確認
+
+- 参加完了システムメッセージが共有ゾーンに保存され、両端末の `MessageSyncPipeline` で確実に取得されるか要実機検証。timestamp を含めたレコード内容の整合性チェックが未実施。
+- `CloudKitChatManager` のリモート参加者解決強化により `CKError.invalidArguments` が消える想定だが、テレメトリ上で再発がないか確認が必要。
+- 要件: アプリ内の小型・可搬オーバーレイのみを採用（システム PiP は不採用、録画は要件外）。
+- 実装: `RTCMTLVideoView` + 最前面 `UIWindow`（PassthroughWindow を `UIWindowScene` に添付）で常時最前面表示。ドラッグ/リサイズ可、位置は正規化座標で保持。
+- 動作: リモートトラック到着で自動表示、トラック消失/フレーム途絶で自動非表示。PiP ボタンは設けない。
+- 非対応時: エラーログのみ出力（例: `overlay.unsupported.os_version|no_active_scene|metal|renderer_init_failed`）。
+
+thinking
+**Evaluating readability refactor options**
+exec
+/bin/zsh -lc 'ls forMarin/Controllers' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 34ms:
+AttachmentManager.swift
+AudioSessionManager.swift
+CKSyncEngineManager.swift
+CloudKitChatManager.swift
+CloudKitSchema.swift
+CloudKitShareHandler.swift
+ConflictResolver.swift
+DualCameraRecorder.swift
+ImageCacheManager.swift
+InvitationManager.swift
+LocalRoomNameResolver.swift
+LogCollector.swift
+MessageStore.swift
+MessageSyncPipeline.swift
+ModelContainerBroker.swift
+OfflineDetectionManager.swift
+OfflineManager.swift
+OverlaySupport.swift
+P2PController.swift
+PerformanceOptimizer.swift
+
+thinking
+**Investigating file for refactor candidates**
+exec
+/bin/zsh -lc "sed -n '1,200p' forMarin/Controllers/OverlaySupport.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 33ms:
+import UIKit
+import Metal
+
+enum OverlaySupport {
+    static func isSupported() -> Bool {
+        guard #available(iOS 17.0, *) else { return false }
+        guard let _ = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive }) else { return false }
+        return MTLCreateSystemDefaultDevice() != nil
+    }
+
+    static func checkAndLog() -> Bool {
+        var ok = true
+        if #available(iOS 17.0, *) {
+            // ok
+        } else {
+            log("overlay.unsupported.os_version min=17.0", category: "P2P")
+            ok = false
+        }
+
+thinking
+**Searching larger files in forMarin/Views**
+exec
+/bin/zsh -lc 'ls forMarin/Views' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 30ms:
+AppShareSheet.swift
+CalendarView.swift
+CameraDualButton.swift
+ChatListView.swift
+ChatView.swift
+ChatViewComposeBar.swift
+ChatViewHelpers.swift
+ChatViewMessageBubble.swift
+ContentView.swift
+DualCamPreviewView.swift
+DualCamRecorderView.swift
+FaceTimeButton.swift
+FeaturesPage.swift
+FloatingVideoOverlay.swift
+InviteUnifiedSheet.swift
+MCEmojiPickerSheet.swift
+MessageActionSheet.swift
+NameInputSheet.swift
+OfflineStatusView.swift
+PhotoReviewView.swift
+
+thinking
+**Inspecting ChatViewComposeBar for readability**
+exec
+/bin/zsh -lc "sed -n '1,200p' forMarin/Views/ChatViewComposeBar.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 29ms:
+import SwiftUI
+import PhotosUI
+
+extension ChatView {
+    
+    // MARK: - Compose Bar Views
+    @ViewBuilder 
+    func composeBarView() -> some View {
+        HStack(spacing: 6) {
+            composeLeadingTools()
+            composeTextField()
+            composeTrailingTools()
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(Color(UIColor.systemBackground))
+    }
+
+    // 以下 composeBarView のパーツをさらに分解
+    @ViewBuilder 
+
+thinking
+**Identifying small refactoring opportunities**
+exec
+/bin/zsh -lc 'rg -n "hasText" -n forMarin/Views/ChatView*' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 49ms:
+forMarin/Views/ChatViewComposeBar.swift:22:        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+forMarin/Views/ChatViewComposeBar.swift:24:            if editingMessage == nil && !hasText {
+forMarin/Views/ChatViewComposeBar.swift:67:        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+forMarin/Views/ChatViewComposeBar.swift:70:            if editingMessage == nil && !hasText {
+forMarin/Views/ChatViewComposeBar.swift:97:            if hasText {
+
+thinking
+**Introducing computed properties to reduce duplication**
+file update
+M /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508/forMarin/Views/ChatViewComposeBar.swift
+@@ -4,2 +4,6 @@
+ extension ChatView {
++    /// トリミング後に入力が存在するかの共通判定
++    private var hasComposedText: Bool {
++        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++    }
+     
+@@ -21,3 +25,3 @@
+     func composeLeadingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+@@ -66,3 +70,3 @@
+     func composeTrailingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+apply_patch(auto_approved=true) exited 0 in 62ms:
+Success. Updated the following files:
+M forMarin/Views/ChatViewComposeBar.swift
+file update:
+diff --git a/forMarin/Views/ChatViewComposeBar.swift b/forMarin/Views/ChatViewComposeBar.swift
+index 0c3dd1176f5a88617a79eecd4bac8a6f283d235c..0ef5e9f66521ac30d800eac3d1009b3890ddf0f0
+--- a/forMarin/Views/ChatViewComposeBar.swift
++++ b/forMarin/Views/ChatViewComposeBar.swift
+@@ -2,6 +2,10 @@
+ import PhotosUI
+ 
+ extension ChatView {
++    /// トリミング後に入力が存在するかの共通判定
++    private var hasComposedText: Bool {
++        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++    }
+     
+     // MARK: - Compose Bar Views
+     @ViewBuilder 
+@@ -19,7 +23,7 @@
+     // 以下 composeBarView のパーツをさらに分解
+     @ViewBuilder 
+     func composeLeadingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             if editingMessage == nil && !hasText {
+                 // 写真/動画ピッカー（テキスト未入力時のみ）
+@@ -64,7 +68,7 @@
+ 
+     @ViewBuilder 
+     func composeTrailingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             // 最近使った絵文字・ピッカーはテキスト未入力時のみ表示
+             if editingMessage == nil && !hasText {
+
+file update:
+diff --git a/forMarin/Views/ChatViewComposeBar.swift b/forMarin/Views/ChatViewComposeBar.swift
+index 0c3dd1176f5a88617a79eecd4bac8a6f283d235c..0ef5e9f66521ac30d800eac3d1009b3890ddf0f0
+--- a/forMarin/Views/ChatViewComposeBar.swift
++++ b/forMarin/Views/ChatViewComposeBar.swift
+@@ -2,6 +2,10 @@
+ import PhotosUI
+ 
+ extension ChatView {
++    /// トリミング後に入力が存在するかの共通判定
++    private var hasComposedText: Bool {
++        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++    }
+     
+     // MARK: - Compose Bar Views
+     @ViewBuilder 
+@@ -19,7 +23,7 @@
+     // 以下 composeBarView のパーツをさらに分解
+     @ViewBuilder 
+     func composeLeadingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             if editingMessage == nil && !hasText {
+                 // 写真/動画ピッカー（テキスト未入力時のみ）
+@@ -64,7 +68,7 @@
+ 
+     @ViewBuilder 
+     func composeTrailingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             // 最近使った絵文字・ピッカーはテキスト未入力時のみ表示
+             if editingMessage == nil && !hasText {
+
+
+thinking
+**Assessing test and documentation needs**
+exec
+/bin/zsh -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 54ms:
+## codex/codexAutoPR-main-20251025-190508...origin/main
+ M forMarin/Views/ChatViewComposeBar.swift
+?? _codex-output.txt
+file update:
+diff --git a/forMarin/Views/ChatViewComposeBar.swift b/forMarin/Views/ChatViewComposeBar.swift
+index 0c3dd1176f5a88617a79eecd4bac8a6f283d235c..0ef5e9f66521ac30d800eac3d1009b3890ddf0f0
+--- a/forMarin/Views/ChatViewComposeBar.swift
++++ b/forMarin/Views/ChatViewComposeBar.swift
+@@ -2,6 +2,10 @@
+ import PhotosUI
+ 
+ extension ChatView {
++    /// トリミング後に入力が存在するかの共通判定
++    private var hasComposedText: Bool {
++        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++    }
+     
+     // MARK: - Compose Bar Views
+     @ViewBuilder 
+@@ -19,7 +23,7 @@
+     // 以下 composeBarView のパーツをさらに分解
+     @ViewBuilder 
+     func composeLeadingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             if editingMessage == nil && !hasText {
+                 // 写真/動画ピッカー（テキスト未入力時のみ）
+@@ -64,7 +68,7 @@
+ 
+     @ViewBuilder 
+     func composeTrailingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             // 最近使った絵文字・ピッカーはテキスト未入力時のみ表示
+             if editingMessage == nil && !hasText {
+
+
+thinking
+**Preparing final message details**
+exec
+/bin/zsh -lc "nl -ba forMarin/Views/ChatViewComposeBar.swift | sed -n '1,200p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508 succeeded in 14ms:
+     1	import SwiftUI
+     2	import PhotosUI
+     3	
+     4	extension ChatView {
+     5	    /// トリミング後に入力が存在するかの共通判定
+     6	    private var hasComposedText: Bool {
+     7	        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+     8	    }
+     9	    
+    10	    // MARK: - Compose Bar Views
+    11	    @ViewBuilder 
+    12	    func composeBarView() -> some View {
+    13	        HStack(spacing: 6) {
+    14	            composeLeadingTools()
+    15	            composeTextField()
+    16	            composeTrailingTools()
+    17	        }
+    18	        .padding(.horizontal, 16)
+    19	        .padding(.vertical, 8)
+    20	        .background(Color(UIColor.systemBackground))
+file update:
+diff --git a/forMarin/Views/ChatViewComposeBar.swift b/forMarin/Views/ChatViewComposeBar.swift
+index 0c3dd1176f5a88617a79eecd4bac8a6f283d235c..0ef5e9f66521ac30d800eac3d1009b3890ddf0f0
+--- a/forMarin/Views/ChatViewComposeBar.swift
++++ b/forMarin/Views/ChatViewComposeBar.swift
+@@ -2,6 +2,10 @@
+ import PhotosUI
+ 
+ extension ChatView {
++    /// トリミング後に入力が存在するかの共通判定
++    private var hasComposedText: Bool {
++        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++    }
+     
+     // MARK: - Compose Bar Views
+     @ViewBuilder 
+@@ -19,7 +23,7 @@
+     // 以下 composeBarView のパーツをさらに分解
+     @ViewBuilder 
+     func composeLeadingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             if editingMessage == nil && !hasText {
+                 // 写真/動画ピッカー（テキスト未入力時のみ）
+@@ -64,7 +68,7 @@
+ 
+     @ViewBuilder 
+     func composeTrailingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             // 最近使った絵文字・ピッカーはテキスト未入力時のみ表示
+             if editingMessage == nil && !hasText {
+
+
+thinking
+**Summarizing changes and considerations**
+
+I'll explain the centralization of trimmed text logic to improve readability, note potential code duplication around `editingMessage == nil && !hasText`, and mention attempts to access MCP/Serena servers that weren’t available. I’ll also list possible new requirements about UI control consistency and point out that no tests were run due to the nature of the change. Lastly, I’ll prepare a structured message in Japanese following the user’s instructions.
+codex
+**対応内容**
+- `forMarin/Views/ChatViewComposeBar.swift:4-126` に入力テキストのトリミング判定を集約する `private var hasComposedText` を追加し、先端・末尾ツール双方で同じロジックを共有するようにしました。これで可読性を損ねていた重複計算を排除し、今後の仕様調整時にも1箇所だけを修正すれば済む構成になっています。
+
+**懸念 / 追加検討事項**
+- `editingMessage == nil && !hasComposedText` で添付系 UI を抑制する仕様が ComposeBar 以外へ伝播していないため、同じ条件を要件として明文化し他コンポーネントでも統一するか検討しておくと安全です。
+
+**テスト**
+- UI ロジックのみの軽微なリファクタリングのため追加テストは未実施です（動作影響なしと判断）。
+
+**補足**
+- 指示に従い MCP サーバー（特に DeepWiki / Serena）を利用しようとしましたが、`list_mcp_resources` で該当サーバーが登録されていないことを確認しました。環境に追加された際は改めて活用します。
+file update:
+diff --git a/forMarin/Views/ChatViewComposeBar.swift b/forMarin/Views/ChatViewComposeBar.swift
+index 0c3dd1176f5a88617a79eecd4bac8a6f283d235c..0ef5e9f66521ac30d800eac3d1009b3890ddf0f0
+--- a/forMarin/Views/ChatViewComposeBar.swift
++++ b/forMarin/Views/ChatViewComposeBar.swift
+@@ -2,6 +2,10 @@
+ import PhotosUI
+ 
+ extension ChatView {
++    /// トリミング後に入力が存在するかの共通判定
++    private var hasComposedText: Bool {
++        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++    }
+     
+     // MARK: - Compose Bar Views
+     @ViewBuilder 
+@@ -19,7 +23,7 @@
+     // 以下 composeBarView のパーツをさらに分解
+     @ViewBuilder 
+     func composeLeadingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             if editingMessage == nil && !hasText {
+                 // 写真/動画ピッカー（テキスト未入力時のみ）
+@@ -64,7 +68,7 @@
+ 
+     @ViewBuilder 
+     func composeTrailingTools() -> some View {
+-        let hasText = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
++        let hasText = hasComposedText
+         HStack(spacing: 8) {
+             // 最近使った絵文字・ピッカーはテキスト未入力時のみ表示
+             if editingMessage == nil && !hasText {
+
+tokens used
+40,674
+**対応内容**
+- `forMarin/Views/ChatViewComposeBar.swift:4-126` に入力テキストのトリミング判定を集約する `private var hasComposedText` を追加し、先端・末尾ツール双方で同じロジックを共有するようにしました。これで可読性を損ねていた重複計算を排除し、今後の仕様調整時にも1箇所だけを修正すれば済む構成になっています。
+
+**懸念 / 追加検討事項**
+- `editingMessage == nil && !hasComposedText` で添付系 UI を抑制する仕様が ComposeBar 以外へ伝播していないため、同じ条件を要件として明文化し他コンポーネントでも統一するか検討しておくと安全です。
+
+**テスト**
+- UI ロジックのみの軽微なリファクタリングのため追加テストは未実施です（動作影響なしと判断）。
+
+**補足**
+- 指示に従い MCP サーバー（特に DeepWiki / Serena）を利用しようとしましたが、`list_mcp_resources` で該当サーバーが登録されていないことを確認しました。環境に追加された際は改めて活用します。
+[codex/codexAutoPR-main-20251025-190508 d73fdd1] codexAutoPR(main): **対応内容**
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+remote: 
+remote: Create a pull request for 'codex/codexAutoPR-main-20251025-190508' on GitHub by visiting:        
+remote:      https://github.com/2001Y/app-4-marin/pull/new/codex/codexAutoPR-main-20251025-190508        
+remote: 
+To https://github.com/2001Y/app-4-marin.git
+ * [new branch]      codex/codexAutoPR-main-20251025-190508 -> codex/codexAutoPR-main-20251025-190508
+branch 'codex/codexAutoPR-main-20251025-190508' set up to track 'origin/codex/codexAutoPR-main-20251025-190508'.
+https://github.com/2001Y/app-4-marin/pull/2
+PR opened for https://github.com/2001Y/app-4-marin.git: codexAutoPR(main): **対応内容**
+
+
+--- Cleaning up ---
+rm -rf /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251025-190508
+=== END 2025-10-25 10:08:10 UTC ===

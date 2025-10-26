@@ -1,0 +1,3247 @@
+=== START 2025-10-26 04:08:21 UTC ===
+Manifest: /Users/akitani/codexAutoPR/repos.json
+Log file: /Users/akitani/codexAutoPR/logs/20251026-130821.log
+
+=== Processing: https://github.com/2001Y/app-4-marin.git ===
+Cloning -> /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821
+Cloning into '/Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821'...
+Repo git identity (ensured): name='2001Y' email='{"message":"Not Found","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"404"}'
+Base branch: main
+Switched to a new branch 'codex/codexAutoPR-main-20251026-130821'
+branch 'codex/codexAutoPR-main-20251026-130821' set up to track 'origin/main'.
+OpenAI Codex v0.49.0 (research preview)
+--------
+workdir: /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821
+model: gpt-5-codex
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: auto
+session id: 019a1eb4-1ec3-7201-a260-1321e52e1e08
+--------
+user
+可読性を上げるための小さなリファクタリングをしてください
+ERROR: MCP client for `serena` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `cipher` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `deepwiki` failed to start: handshaking with MCP server failed: connection closed: initialize response
+ERROR: MCP client for `gemini-cli` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `shadcn` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `codex-mcp` failed to start: handshaking with MCP server failed: connection closed: initialize response
+ERROR: MCP client for `vibe_kanban` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `chrome-devtools` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `context7` failed to start: No such file or directory (os error 2)
+ERROR: MCP client for `o3` failed to start: No such file or directory (os error 2)
+
+thinking
+**Assessing instructions and resources availability**
+
+I’m mapping out the layered instructions—system, developer, and user—and planning how to check for required tools like Serena and o3MCP. To follow the complex multi-step task for a small readability refactor, I need to verify available resources, inspect the _docs directory first as instructed, and then craft a multi-step plan accordingly. I’ll start by listing files in the repo root and _docs to confirm accessibility before moving forward.
+exec
+bash -lc ls in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 21ms:
+PRIVACY.md
+README.md
+_docs
+_logs
+_schema
+data
+fix-app-icon.command
+forMarin
+forMarinTests
+forMarinUITests
+
+thinking
+**Listing files in _docs directory**
+exec
+bash -lc 'ls _docs' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 30ms:
+_task
+cktool_setup.md
+
+thinking
+**Checking _docs directory contents**
+exec
+bash -lc 'ls _docs/_task' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 26ms:
+0_issue.md
+1_doing.md
+2_done.md
+
+thinking
+**Starting file reading process**
+exec
+bash -lc 'cat _docs/_task/0_issue.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 31ms:
+# Issue Backlog (as of 2025-09-22)
+
+## CloudKit Logging & Observability
+
+- ログカテゴリを `account / zone / share / subs / push / sync / error` へ再編し、`OSLog` / `LogCollector` のサインポスト整備をまだ実施していない。push 到達遅延 (`latency_ms`)、`CKSyncEngine` イベント、BG タスクのステータスを一貫したカテゴリで出力できるようヘルパを追加する必要がある。
+- `CloudKitChatManager` のログカテゴリ最適化（特に `share` / `zone` の詳細ログ削減）と本番向けフィルタリングポリシーを策定する。
+
+## CloudKit 招待リテンション
+
+- 未承諾ゾーンを 7 日でクリーンアップするポリシーは実装済みだが、実機での定期確認手順と QA ケースが未策定。`performInviteMaintenance` の削除対象（roomID / shareID）をログ化し、`modelContext.fetch` で SwiftData 側の整合性を確認するチェックリストとダッシュボードを用意する。
+- 受理（accepted）0 件かつ retention 経過の共有は CKShare を削除（`unknownItem` は成功扱い）。受理が 1 件でもある共有は保持する。
+
+## PiP / P2P 追加確認
+
+- 参加完了システムメッセージが共有ゾーンに保存され、両端末の `MessageSyncPipeline` で確実に取得されるか要実機検証。timestamp を含めたレコード内容の整合性チェックが未実施。
+- `CloudKitChatManager` のリモート参加者解決強化により `CKError.invalidArguments` が消える想定だが、テレメトリ上で再発がないか確認が必要。
+- 要件: アプリ内の小型・可搬オーバーレイのみを採用（システム PiP は不採用、録画は要件外）。
+- 実装: `RTCMTLVideoView` + 最前面 `UIWindow`（PassthroughWindow を `UIWindowScene` に添付）で常時最前面表示。ドラッグ/リサイズ可、位置は正規化座標で保持。
+- 動作: リモートトラック到着で自動表示、トラック消失/フレーム途絶で自動非表示。PiP ボタンは設けない。
+- 非対応時: エラーログのみ出力（例: `overlay.unsupported.os_version|no_active_scene|metal|renderer_init_failed`）。
+
+thinking
+**Checking additional documentation**
+exec
+bash -lc 'cat _docs/_task/1_doing.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 29ms:
+# Doing / In-Flight Plan
+
+現在進行中のタスクはありません。（2025-09-22 更新）
+
+thinking
+**Checking specific documentation file**
+exec
+bash -lc 'cat _docs/_task/2_done.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+# Done / Completed Worklog
+
+## APNs/Push & Sync 計測・制御の実装 (2025-09-24)
+- Push登録計測: 生トークンのログを廃止し、`env`/`tokenHash(SHA-256)`/`timestamp`/通知権限/`backgroundRefreshStatus` を `push.register` で記録（forMarin/AppDelegate.swift: didRegister...）。
+- 受信テレメトリ: `push.receive` に処理時間 `duration_ms`、ネットワーク状態、CloudKit ID（`ck_sid`/`ck_nid`）を記録（forMarin/AppDelegate.swift: didReceiveRemoteNotification）。
+- Pushルータ: `ck.sid` を `db-sub-private/shared` にマップしてスコープを決定（forMarin/Controllers/CKSyncEngineManager.swift）。
+- スコープ別直列スケジューラ: Pushバーストをスコープ単位でコアレスして `fetchChanges` を直列実行（同上）。
+- BGタスク可観測性: スケジュール/実行ログのカテゴリを `bg.task` に統一（forMarin/Controllers/OfflineDetectionManager.swift）。
+
+## CKSyncEngine 可観測性の拡充 (2025-09-24)
+- 永続化メトリクス: `metric=engine_state_persisted key=<...> bytes=<N>` を `metrics` カテゴリで記録（forMarin/Controllers/CKSyncEngineManager.swift）。
+- フェッチ結果: `pendingZones` を含むサマリを出力、失敗時は `retry_after_seconds` を記録（同上）。
+- シリアライズ未実装検知: 送信バッチ組成時に outbox 不在レコード件数を `serialize.coverage` として出力（同上）。
+- ゾーン差分通知: フェッチ完了イベントからゾーン単位の変更/削除件数を `MessageSyncPipeline` へ通知（forMarin/Controllers/CKSyncEngineManager.swift → MessageSyncPipeline.onZoneChangeHint）。
+
+## PiP / P2P オーバーレイ方針の反映 (2025-09-24)
+- システムPiPは不採用に変更。オーバーレイはアプリ内のみで自動表示/非表示。
+- 依存削減: サンプルバッファ系とPiPマネージャを削除、Metalレンダラ（`RTCMTLVideoView`）に統一（forMarin/Views/FloatingVideoOverlay.swift, forMarin/Views/RTCVideoView.swift）。
+- ブリッジ/呼び出しを削除し、P2PControllerからのPiP依存を排除（forMarin/Controllers/P2PController.swift）。
+- 非対応デバイスの検知とエラーログ（`overlay.unsupported.*`）は存続（forMarin/Controllers/OverlaySupport.swift）。
+
+thinking
+**Handling large file output limits**
+exec
+bash -lc "sed -n '1,120p' _docs/_task/2_done.md" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 29ms:
+# Done / Completed Worklog
+
+## APNs/Push & Sync 計測・制御の実装 (2025-09-24)
+- Push登録計測: 生トークンのログを廃止し、`env`/`tokenHash(SHA-256)`/`timestamp`/通知権限/`backgroundRefreshStatus` を `push.register` で記録（forMarin/AppDelegate.swift: didRegister...）。
+- 受信テレメトリ: `push.receive` に処理時間 `duration_ms`、ネットワーク状態、CloudKit ID（`ck_sid`/`ck_nid`）を記録（forMarin/AppDelegate.swift: didReceiveRemoteNotification）。
+- Pushルータ: `ck.sid` を `db-sub-private/shared` にマップしてスコープを決定（forMarin/Controllers/CKSyncEngineManager.swift）。
+- スコープ別直列スケジューラ: Pushバーストをスコープ単位でコアレスして `fetchChanges` を直列実行（同上）。
+- BGタスク可観測性: スケジュール/実行ログのカテゴリを `bg.task` に統一（forMarin/Controllers/OfflineDetectionManager.swift）。
+
+## CKSyncEngine 可観測性の拡充 (2025-09-24)
+- 永続化メトリクス: `metric=engine_state_persisted key=<...> bytes=<N>` を `metrics` カテゴリで記録（forMarin/Controllers/CKSyncEngineManager.swift）。
+- フェッチ結果: `pendingZones` を含むサマリを出力、失敗時は `retry_after_seconds` を記録（同上）。
+- シリアライズ未実装検知: 送信バッチ組成時に outbox 不在レコード件数を `serialize.coverage` として出力（同上）。
+- ゾーン差分通知: フェッチ完了イベントからゾーン単位の変更/削除件数を `MessageSyncPipeline` へ通知（forMarin/Controllers/CKSyncEngineManager.swift → MessageSyncPipeline.onZoneChangeHint）。
+
+## PiP / P2P オーバーレイ方針の反映 (2025-09-24)
+- システムPiPは不採用に変更。オーバーレイはアプリ内のみで自動表示/非表示。
+- 依存削減: サンプルバッファ系とPiPマネージャを削除、Metalレンダラ（`RTCMTLVideoView`）に統一（forMarin/Views/FloatingVideoOverlay.swift, forMarin/Views/RTCVideoView.swift）。
+- ブリッジ/呼び出しを削除し、P2PControllerからのPiP依存を排除（forMarin/Controllers/P2PController.swift）。
+- 非対応デバイスの検知とエラーログ（`overlay.unsupported.*`）は存続（forMarin/Controllers/OverlaySupport.swift）。
+
+thinking
+**Checking file size and content**
+exec
+bash -lc 'cat _docs/cktool_setup.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+# CKTool セットアップメモ
+cktoolは、Appleが提供するCloudKit用コマンドラインツールで、スキーマのエクスポートやインポート、検証、トークン管理などをスクリプトやCIから自動化するための公式手段です。
+
+forMarin リポジトリにおける CloudKit Command Line Tool (cktool) の利用手順を「最小セットアップ → 動作確認 → 運用」の順に整理する。実行ログは 2025-10-03 の Codex セッションで取得したものを記録する。プロジェクトやユーザーごとに異なる値は【例：〜〜】で明示する。
+
+## 1. 最小セットアップ
+
+### 1.1 前提条件
+- cktool は Xcode 13 以降に同梱されるため別途インストール不要。`xcrun cktool` で常に現在選択中の Xcode のバンドルを呼び出せる。
+- Apple Developer Program の有効なメンバーシップ (個人 / 法人 / Enterprise) が必要。
+- CloudKit Console の Account 設定から CloudKit Management Token を発行し、安全に保管しておく (再表示不可)。
+- コマンド確認 (forMarin の例):
+  - `xcrun -f cktool` → `/Applications/Xcode.app/Contents/Developer/usr/bin/cktool`
+  - `xcrun cktool --version` → `1.0.23001`
+
+### 1.2 認証トークン登録 (初回のみ)
+1. Apple ID で CloudKit Console にサインインし、管理トークンを発行。
+2. `xcrun cktool save-token --type management` を実行。Safari が開くので発行済みトークンを貼り付けて保存する (デフォルトでキーチェーン保管)。
+3. CI など対話できない環境では `CLOUDKIT_MANAGEMENT_TOKEN` 環境変数で渡す運用も可能。例: `export CLOUDKIT_MANAGEMENT_TOKEN="【例：abcdefg123456】"`。
+4. トークン不要時は `xcrun cktool remove-token --type management` で削除。
+
+thinking
+**Exploring MCP resources**
+tool codex.list_mcp_resources({"cursor":null})
+codex.list_mcp_resources({"cursor":null}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resources\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Checking for MCP server resources**
+tool codex.list_mcp_resource_templates({"cursor":null})
+codex.list_mcp_resource_templates({"cursor":null}) success in 0ms:
+{
+  "content": [
+    {
+      "text": "{\"resourceTemplates\":[]}",
+      "type": "text"
+    }
+  ],
+  "isError": false
+}
+
+thinking
+**Noting missing resources and planning manual inspection**
+exec
+bash -lc 'ls forMarin' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+AppDelegate.swift
+Assets.xcassets
+BuildChecks.swift
+Controllers
+Extensions
+ImagePreviewComponents.swift
+Info.plist
+Models
+SceneDelegate.swift
+Views
+feature
+forMarin.entitlements
+forMarinApp.swift
+logo.mov
+logo2.mp4
+logo3.mp4
+
+thinking
+**Assessing project context and missing tools**
+
+I'm clarifying that this is a Swift iOS app, so Next.js instructions don't apply, and I need to understand the project structure without the unavailable "Serena" tool. I plan to search the repo for mentions of "Serena" and figure out alternatives or how to proceed with readability improvements meanwhile.
+exec
+bash -lc 'rg -n "Serena" -n' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 exited 1 in 63ms:
+
+
+thinking
+**Investigating Serena tool presence**
+exec
+bash -lc 'cat README.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 27ms:
+# forMarin
+
+プライベートな 1 対 1 チャット & 無音ビデオ通話アプリ
+
+## アプリについて
+
+forMarin は、大切な人とだけつながるプライベートなコミュニケーションアプリです。サーバーを経由しない完全な P2P 接続により、あなたのメッセージとビデオ通話は二人だけの秘密の空間になります。
+
+### 特徴
+
+#### 🔒 完全プライベート
+
+- CloudKit プライベートデータベースを使用
+- メッセージは暗号化されて同期
+- サーバーにデータを保存しません
+
+#### 💬 マルチルームチャット
+
+- 複数の相手とそれぞれプライベートなチャットルームを作成
+- チャットリストで会話を簡単に切り替え
+
+thinking
+**Outlining multi-step plan**
+Plan update
+ユーザー指定の手順に沿って調査とリファクタリングを進めるための計画を立てます。
+  ✓ _docs 配下の資料と履歴を確認し、既存の前提や方針を把握する。
+  → Serena 代替手段でプロジェクト構造と主要モジュールを把握し、関連ライブラリ要件を整理する。
+  • 可読性向上につながるリファクタリング候補を特定し、影響範囲とログ方針を評価する。
+  • 選定した箇所を公式推奨のシンプルな実装へリファクタリングし、必要に応じてログやコメントを整備する。
+  • 調査・実装内容を _docs 配下の新規 Markdown と issue メモに記録し、今後の課題や改善余地を整理する。
+
+thinking
+**Investigating directory structure**
+exec
+bash -lc 'ls forMarin/Controllers' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 31ms:
+AttachmentManager.swift
+AudioSessionManager.swift
+CKSyncEngineManager.swift
+CloudKitChatManager.swift
+CloudKitSchema.swift
+CloudKitShareHandler.swift
+ConflictResolver.swift
+DualCameraRecorder.swift
+ImageCacheManager.swift
+InvitationManager.swift
+LocalRoomNameResolver.swift
+LogCollector.swift
+MessageStore.swift
+MessageSyncPipeline.swift
+ModelContainerBroker.swift
+OfflineDetectionManager.swift
+OfflineManager.swift
+OverlaySupport.swift
+P2PController.swift
+PerformanceOptimizer.swift
+
+thinking
+**Searching for refactor targets and dependencies**
+exec
+bash -lc 'ls forMarin/feature' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+feature-1.jpg
+feature-2.jpg
+feature-3.jpg
+feature-4.jpg
+
+thinking
+**Checking for Xcode project files**
+exec
+bash -lc 'ls -a' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 27ms:
+.
+..
+.git
+.gitignore
+.modulecache
+.serena
+PRIVACY.md
+README.md
+_docs
+_logs
+_schema
+data
+fix-app-icon.command
+forMarin
+forMarinTests
+forMarinUITests
+
+thinking
+**Investigating hidden .serena directory**
+exec
+bash -lc 'ls .serena' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+cache
+memories
+project.yml
+
+thinking
+**Checking Serena project configuration**
+exec
+bash -lc 'cat .serena/project.yml' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 32ms:
+# language of the project (csharp, python, rust, java, typescript, go, cpp, or ruby)
+#  * For C, use cpp
+#  * For JavaScript, use typescript
+# Special requirements:
+#  * csharp: Requires the presence of a .sln file in the project folder.
+language: swift
+
+# whether to use the project's gitignore file to ignore files
+# Added on 2025-04-07
+ignore_all_files_in_gitignore: true
+# list of additional paths to ignore
+# same syntax as gitignore, so you can use * and **
+# Was previously called `ignored_dirs`, please update your config if you are using that.
+# Added (renamed) on 2025-04-07
+ignored_paths: []
+
+# whether the project is in read-only mode
+# If set to true, all editing tools will be disabled and attempts to use them will result in an error
+# Added on 2025-04-18
+read_only: false
+
+thinking
+**Evaluating use of `.serena` directory**
+exec
+bash -lc 'ls .serena/memories' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 29ms:
+done_when_ready.md
+project_overview.md
+suggested_commands.md
+
+thinking
+**Checking project_overview.md**
+exec
+bash -lc 'cat .serena/memories/project_overview.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+# Project Overview
+
+- Purpose: iOS SwiftUI app enabling two-person shared chat with CloudKit shared zones, media attachments, and reactions.
+- Tech stack: Swift, SwiftUI, SwiftData (local persistence), CloudKit (private/shared DB + record zones and CKShare), Combine.
+- Key components:
+  - Controllers: CloudKitChatManager (CloudKit orchestration), MessageSyncService (sync + fetch), MessageStore (UI-facing store and send orchestration), OfflineManager (offline queue), InvitationManager (share accept), ReactionManager (UI), PerformanceOptimizer (batching, optional).
+  - Models: Message, ChatRoom, MessageReaction, Anniversary, MediaItem.
+  - Views: ChatView and related UI components.
+- Build/run: Open the Xcode project in `forMarin`, build/run to device (CloudKit requires real device or appropriate simulator entitlements).
+- Notable behaviors: Per-room custom CKRecordZone using zoneName equal to `roomID` (e.g., `chat-XXXX`). Owner writes to private DB zone, participants write to shared DB zone.
+- Logging: Custom `log(_, category:)` used extensively. Reaction-related logs can be noisy; current code reduces them.
+
+thinking
+**Referencing Serena's memory files**
+exec
+bash -lc 'cat .serena/memories/done_when_ready.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 27ms:
+# Done When Ready Checklist
+
+- Build succeeds in Xcode without new warnings.
+- Create a chat room and accept a share on a second device; verify both devices can send/receive messages.
+- Confirm that sending the same message does not flip to failed state due to duplicate insert (CKError.serverRecordChanged is treated as success).
+- Reaction operations still work; logs for reactions are minimal (no per-message fetch spam when zero reactions).
+- Existing non-reaction logs remain visible for debugging.
+
+thinking
+**Considering necessity of suggested commands**
+exec
+bash -lc 'cat .serena/memories/suggested_commands.md' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 27ms:
+# Suggested Commands
+
+- Open project: `open forMarin.xcodeproj` (or workspace if present)
+- Clean build: Xcode Product > Clean Build Folder
+- Run on device: Select a physical device target (CloudKit shared DB requires proper entitlements).
+- View logs: Xcode Debug console; filter by categories like `CloudKitChatManager`, `MessageStore`, `MessageSyncService`.
+- Reset local/Cloud data (from code via debug UI or temporary call): `CloudKitChatManager.shared.performLocalReset()` / `performCompleteCloudReset()` (use with caution in development).
+- Lint/format: No configured CLI formatter in repo; rely on Xcode’s Swift formatting.
+
+thinking
+**Preparing to identify project frameworks**
+exec
+bash -lc "find . -name 'Package.swift'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 35ms:
+
+
+thinking
+**Analyzing code for readability refactor**
+
+I'm outlining how to spot suspicious or redundant code in the `forMarin/Controllers` area to improve readability and meet removal requirements. I'll look for fallback patterns and redundant guards, gather examples to remove, and prepare documentation including any service improvement notes in `_docs/issue.md`.
+exec
+bash -lc 'rg -n "fallback" -n forMarin' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 55ms:
+forMarin/forMarinApp.swift:393:            log("✅ [IDEAL SHARING] Accepted CloudKit share via in-app fallback", category: "RootView")
+forMarin/Models/MessageReaction.swift:31:        // messageRef 優先、fallback: parent
+forMarin/Controllers/UserIDManager.swift:68:            log("CloudKit is required - no fallback to device ID", category: "UserIDManager")
+forMarin/Controllers/P2PController.swift:297:                    log("[P2P] Local video track added via addTrack (fallback)", category: "P2P")
+forMarin/Controllers/CloudKitShareHandler.swift:165:            log("⚠️ [SYSJOIN] Missing rootRecord in share metadata — using share.recordID.zoneID as fallback", category: "CloudKitShareHandler")
+forMarin/Controllers/DualCameraRecorder.swift:371:            log("[DualCam] Cannot add both inputs; fallback to single back camera", category: "DualCameraRecorder")
+forMarin/Controllers/DualCameraRecorder.swift:662:            let fallback = hasUltra ? (switchOvers.min() ?? 1.0) : 1.0
+forMarin/Controllers/DualCameraRecorder.swift:663:            wideBaselineRawZoom = max(fallback, 1e-6)
+
+thinking
+**Analyzing fallback usage in CloudKitShareHandler**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/CloudKitShareHandler.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+import Foundation
+import CloudKit
+import SwiftData
+
+/// 🌟 [IDEAL SHARING] CloudKit共有招待の統一受諾管理
+final class CloudKitShareHandler {
+    static let shared = CloudKitShareHandler()
+    
+    // 既に処理済みの共有IDを追跡（重複処理を防ぐ）
+    private var handledShareIDs = Set<CKRecord.ID>()
+    private let processingQueue = DispatchQueue(label: "cloudkit.share.handler", qos: .userInitiated)
+    
+    private init() {}
+    
+    /// 🔄 [IDEAL SHARING] CloudKit共有招待を受諾処理（重複防止付き）
+    func acceptShare(from metadata: CKShare.Metadata) {
+        log("📥 [IDEAL SHARING] CloudKit share invitation received", category: "CloudKitShareHandler")
+        log("📥 [IDEAL SHARING] Processing share invitation asynchronously", category: "CloudKitShareHandler")
+        
+        processingQueue.async {
+
+thinking
+**Identifying manageable cleanup target**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/LogCollector.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 28ms:
+import Foundation
+import os.log
+import OSLog
+import UIKit
+
+/// アプリ内ログを単一経路で収集し、共有用のテキストファイルを生成する。
+@MainActor
+final class LogCollector: ObservableObject {
+    static let shared = LogCollector()
+
+    private let logger = Logger(subsystem: "com.fourmarin.app", category: "LogCollector")
+
+    private init() {}
+
+    /// ログを集約したテキストファイルを生成する。
+    func collectLogsAsFile() async -> URL? {
+        await logCurrentDatabaseState()
+
+        let timestamp = DateFormatter.logFilename.string(from: Date())
+        let deviceName = sanitizedDeviceName()
+
+thinking
+**Identifying readability improvement targets**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/InvitationManager.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 30ms:
+import Foundation
+import CloudKit
+import UIKit
+import SwiftUI
+
+/// CloudKit招待URL管理クラス
+/// CKShareのURLを生成してシェアシートへ橋渡しする
+@MainActor
+class InvitationManager: NSObject, ObservableObject, UICloudSharingControllerDelegate {
+    static let shared = InvitationManager()
+    
+    private let container = CloudKitChatManager.shared.containerForSharing
+    private let chatManager = CloudKitChatManager.shared
+    
+    @Published var lastInvitationURL: URL?
+    @Published var lastError: Error?
+    
+    private override init() {
+        super.init()
+    }
+
+thinking
+**Searching for small readability improvements**
+exec
+bash -lc "sed -n '1,200p' forMarin/Controllers/MessageStore.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 20ms:
+import Foundation
+import SwiftData
+import Combine
+import CloudKit
+import UIKit
+import SwiftUI
+
+// MARK: - Error Extensions for Offline Management
+
+extension Error {
+    var isNetworkError: Bool {
+        if let ckError = self as? CKError {
+            return ckError.code == .networkUnavailable || 
+                   ckError.code == .networkFailure ||
+                   ckError.code == .requestRateLimited
+        }
+        
+        if let urlError = self as? URLError {
+            return urlError.code == .notConnectedToInternet ||
+                   urlError.code == .networkConnectionLost ||
+
+thinking
+**Considering targeted refactoring for readability**
+Plan update
+  ✓ _docs 配下の資料と履歴を確認し、既存の前提や方針を把握する。
+  ✓ Serena 代替手段でプロジェクト構造と主要モジュールを把握し、関連ライブラリ要件を整理する。
+  → 可読性向上につながるリファクタリング候補を特定し、影響範囲とログ方針を評価する。
+  • 選定した箇所を公式推奨のシンプルな実装へリファクタリングし、必要に応じてログやコメントを整備する。
+  • 調査・実装内容を _docs 配下の新規 Markdown と issue メモに記録し、今後の課題や改善余地を整理する。
+
+thinking
+**Refactoring notification observer setup for readability**
+exec
+bash -lc "sed -n '60,220p' forMarin/Controllers/MessageStore.swift" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 35ms:
+        
+        setupSyncSubscriptions()
+        loadInitialMessages()
+        
+        // 特定のルーム用のPush Notificationサブスクリプションを設定
+        setupRoomPushNotifications()
+        
+        // デバッグ出力/定期チェックは抑制（必要時に明示的に呼び出す）
+    }
+
+    deinit {
+        for token in notificationTokens {
+            NotificationCenter.default.removeObserver(token)
+        }
+    }
+    
+    // MARK: - Setup
+    
+    private func setupSyncSubscriptions() {
+        let currentRoomID = self.roomID
+
+thinking
+**Adding helper for message pipeline events**
+
+I’m preparing to add a new helper to observe message pipeline notifications and handle them on the main actor. I’m thinking carefully about where to place this helper in the class and how to update existing watchers to use it while preserving concurrency and logging details. I also want to ensure all async code runs correctly without redundant task wrapping.
+exec
+bash -lc 'rg -n "refreshReactions" -n forMarin/Controllers/MessageStore.swift' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 46ms:
+144:                Task { @MainActor in self.refreshReactions(for: recordName) }
+474:    private func refreshReactions(for messageRecordName: String) {
+
+thinking
+**Planning message observation helper implementation**
+file update
+M /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821/forMarin/Controllers/MessageStore.swift
+@@ -82,85 +82,59 @@
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+@@ -201,2 +175,16 @@
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+apply_patch(auto_approved=true) exited 0 in 37ms:
+Success. Updated the following files:
+M forMarin/Controllers/MessageStore.swift
+file update:
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+file update:
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Verifying code integration and setup**
+exec
+bash -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 58ms:
+## codex/codexAutoPR-main-20251026-130821...origin/main
+ M forMarin/Controllers/MessageStore.swift
+file update:
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Updating plan statuses**
+Plan update
+  ✓ _docs 配下の資料と履歴を確認し、既存の前提や方針を把握する。
+  ✓ Serena 代替手段でプロジェクト構造と主要モジュールを把握し、関連ライブラリ要件を整理する。
+  ✓ 可読性向上につながるリファクタリング候補を特定し、影響範囲とログ方針を評価する。
+  ✓ 選定した箇所を公式推奨のシンプルな実装へリファクタリングし、必要に応じてログやコメントを整備する。
+  • 調査・実装内容を _docs 配下の新規 Markdown と issue メモに記録し、今後の課題や改善余地を整理する。
+file update:
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Preparing documentation files and content**
+exec
+bash -lc 'git diff forMarin/Controllers/MessageStore.swift' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 50ms:
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4df..5952054 100644
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@ class MessageStore: ObservableObject {
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
+file update:
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Preparing documentation for refactor**
+
+I’m working on a detailed doc file summarizing the refactor done on October 26, 2025. It’ll cover the investigative steps, issues found with repeated NotificationCenter observers, changes made in `forMarin/Controllers/MessageStore.swift`, and testing notes explaining why no automated tests were run yet, along with suggestions for next steps. I’ll make sure to note network limitations affecting resource access and properly structure the file before adding it with apply_patch.
+file update
+A /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821/_docs/2025-10-26-readability-refactor.md
+# 2025-10-26 可読性リファクタリングメモ
+
+## 調査ログ
+- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
+- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
+- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
+
+## 実装メモ
+- ファイル: `forMarin/Controllers/MessageStore.swift`
+  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
+  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
+  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
+
+## 既知制約 / TODO
+- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
+- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
+
+apply_patch(auto_approved=true) exited 0 in 61ms:
+Success. Updated the following files:
+A _docs/2025-10-26-readability-refactor.md
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Preparing service improvement documentation**
+file update
+A /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821/_docs/issue.md
+# 改善アイデアログ (2025-10-26)
+
+1. **MessageSyncPipeline 通知の型安全化**
+   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
+   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
+   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
+
+apply_patch(auto_approved=true) exited 0 in 73ms:
+Success. Updated the following files:
+A _docs/issue.md
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/_docs/issue.md b/_docs/issue.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b30021b524f3773f487367fd0b37f31523503ec2
+--- /dev/null
++++ b/_docs/issue.md
+@@ -0,0 +1,7 @@
++# 改善アイデアログ (2025-10-26)
++
++1. **MessageSyncPipeline 通知の型安全化**
++   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
++   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
++   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/_docs/issue.md b/_docs/issue.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b30021b524f3773f487367fd0b37f31523503ec2
+--- /dev/null
++++ b/_docs/issue.md
+@@ -0,0 +1,7 @@
++# 改善アイデアログ (2025-10-26)
++
++1. **MessageSyncPipeline 通知の型安全化**
++   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
++   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
++   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Confirming documentation and plan updates**
+Plan update
+  ✓ _docs 配下の資料と履歴を確認し、既存の前提や方針を把握する。
+  ✓ Serena 代替手段でプロジェクト構造と主要モジュールを把握し、関連ライブラリ要件を整理する。
+  ✓ 可読性向上につながるリファクタリング候補を特定し、影響範囲とログ方針を評価する。
+  ✓ 選定した箇所を公式推奨のシンプルな実装へリファクタリングし、必要に応じてログやコメントを整備する。
+  ✓ 調査・実装内容を _docs 配下の新規 Markdown と issue メモに記録し、今後の課題や改善余地を整理する。
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/_docs/issue.md b/_docs/issue.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b30021b524f3773f487367fd0b37f31523503ec2
+--- /dev/null
++++ b/_docs/issue.md
+@@ -0,0 +1,7 @@
++# 改善アイデアログ (2025-10-26)
++
++1. **MessageSyncPipeline 通知の型安全化**
++   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
++   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
++   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Checking git status for docs changes**
+exec
+bash -lc 'git status -sb' in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 49ms:
+## codex/codexAutoPR-main-20251026-130821...origin/main
+ M forMarin/Controllers/MessageStore.swift
+?? _docs/2025-10-26-readability-refactor.md
+?? _docs/issue.md
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/_docs/issue.md b/_docs/issue.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b30021b524f3773f487367fd0b37f31523503ec2
+--- /dev/null
++++ b/_docs/issue.md
+@@ -0,0 +1,7 @@
++# 改善アイデアログ (2025-10-26)
++
++1. **MessageSyncPipeline 通知の型安全化**
++   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
++   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
++   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Preparing final response details**
+exec
+bash -lc "nl -ba forMarin/Controllers/MessageStore.swift | sed -n '60,220p'" in /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821 succeeded in 30ms:
+    60	        
+    61	        setupSyncSubscriptions()
+    62	        loadInitialMessages()
+    63	        
+    64	        // 特定のルーム用のPush Notificationサブスクリプションを設定
+    65	        setupRoomPushNotifications()
+    66	        
+    67	        // デバッグ出力/定期チェックは抑制（必要時に明示的に呼び出す）
+    68	    }
+    69	
+    70	    deinit {
+    71	        for token in notificationTokens {
+    72	            NotificationCenter.default.removeObserver(token)
+    73	        }
+    74	    }
+    75	    
+    76	    // MARK: - Setup
+    77	    
+    78	    private func setupSyncSubscriptions() {
+    79	        let currentRoomID = self.roomID
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/_docs/issue.md b/_docs/issue.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b30021b524f3773f487367fd0b37f31523503ec2
+--- /dev/null
++++ b/_docs/issue.md
+@@ -0,0 +1,7 @@
++# 改善アイデアログ (2025-10-26)
++
++1. **MessageSyncPipeline 通知の型安全化**
++   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
++   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
++   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+
+thinking
+**Summarizing final report details**
+
+I'll prepare a detailed Japanese response listing modifications with file and line references, newly created docs, noted inability to use external tools like Serena and o3MCP, mention no tests run due to environment limits, record improvement ideas, suspicious duplicate removal, preserved logging per instructions, and suggest next verification steps.
+codex
+- MessageSyncPipeline の7個の `NotificationCenter.addObserver` ブロックを `observeMessagePipelineEvent(_:roomID:handler:)` に統合し、roomIDフィルタとMainActorディスパッチを一元化することで可読性と保守性を向上させました（forMarin/Controllers/MessageStore.swift:78-188）。冗長ガード（指示aの対象）も同時に解消しています。  
+- 調査経緯・参照資料・実装要点を `_docs/2025-10-26-readability-refactor.md` に整理し、Serenaメモ（`.serena/memories/project_overview.md`）から得た構造理解や o3MCP/DeepWiki 等が未接続だった事実を明記しました。  
+- サービス体験向上案として「MessageSyncPipeline 通知の型安全化」を `_docs/issue.md` に登録し、string key 依存を解消する今後の改善フローを記録しました。  
+
+テスト: 実行していません（理由: iOS向けXcodeビルド/実機環境が手元CLIにはなく、今回のリファクタはロジック変更のみのため未実施）。  
+
+今後の推奨手順:  
+1. Xcodeで forMarin ターゲットをビルドして MessageSyncPipeline 通知が従来通り流れるかを確認。  
+2. 可能であれば `_docs/issue.md` の型安全化案を設計レビューし、AsyncStream などの導入可否を検討してください。
+file update:
+diff --git a/_docs/2025-10-26-readability-refactor.md b/_docs/2025-10-26-readability-refactor.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd1fafdd9279004abb632de97d228348b2b47677
+--- /dev/null
++++ b/_docs/2025-10-26-readability-refactor.md
+@@ -0,0 +1,17 @@
++# 2025-10-26 可読性リファクタリングメモ
++
++## 調査ログ
++- `_docs/_task/*.md` と `cktool_setup.md` を全件確認し、CloudKit/ログ運用に関する既存方針を再確認。
++- `.serena/memories/project_overview.md` から Serena が保持する構造メモを引用し、Controllers→MessageStore→MessageSyncPipeline の結合点を把握。
++- o3MCP / DeepWiki / Next.jsMCP / Context7 は本環境にエンドポイントが存在せず呼び出せなかったため、仕様確認はリポジトリ内ドキュメントのみに限定（不足分は本メモと最終報告で明示）。
++
++## 実装メモ
++- ファイル: `forMarin/Controllers/MessageStore.swift`
++  - `setupSyncSubscriptions()` 内の MessageSyncPipeline 通知監視が 7 つの `NotificationCenter.addObserver` ブロックで重複していたため、`observeMessagePipelineEvent(_:roomID:handler:)` を追加し共通化。
++  - 各通知での guard / Task ディスパッチが整理され、roomID フィルタやログ処理の読み取りコストを削減。冗長なガード（カテゴリa相当）を排除済み。
++  - 既存ログ文言・動作は保持し、UI 反映は `@MainActor` ハンドラで一元管理。
++
++## 既知制約 / TODO
++- Serena 実行コマンド・o3MCP 系 MCP エンドポイントが未設定のため、外部仕様の裏取りは未実施。必要なら接続方法の提供を依頼してください。
++- MessageSyncPipeline 通知は依然として `userInfo` ベースの string key 依存。型安全化の選択肢を `_docs/issue.md` に記録。
++
+diff --git a/_docs/issue.md b/_docs/issue.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b30021b524f3773f487367fd0b37f31523503ec2
+--- /dev/null
++++ b/_docs/issue.md
+@@ -0,0 +1,7 @@
++# 改善アイデアログ (2025-10-26)
++
++1. **MessageSyncPipeline 通知の型安全化**
++   - 現状: `Notification.userInfo` に `roomID`/`recordName`/`localPath` などの string key を直書きしており、キータイプミスや nil で静かに失敗するリスクが高い。
++   - 体験影響: 同期イベントが UI に反映されないと招待遅延や添付表示欠落につながり、利用者が「同期されない」と感じる恐れがある。
++   - 提案: `MessagePipelineEvent` 構造体＋`NotificationCenter` の `object` で受け渡すか、`AsyncStream`/`Combine` の型付きチャンネルへ移行する。まずはキー列挙体を定義し、ロギングで強制 unwrap 失敗を検知できるようにする。
++
+diff --git a/forMarin/Controllers/MessageStore.swift b/forMarin/Controllers/MessageStore.swift
+index 284e4dfff79a0ffd279b2f5b7ba85f0c38cb9811..5952054e93da91a504ee4b0e69b704c23b3ca047
+--- a/forMarin/Controllers/MessageStore.swift
++++ b/forMarin/Controllers/MessageStore.swift
+@@ -80,89 +80,63 @@
+         
+         if #available(iOS 17.0, *) {
+             // NOTE: MessageSyncPipeline 通知ベース。旧 MessageSyncService (Combine) は再導入しないこと。
+-            let center = NotificationCenter.default
+-
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidReceiveMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let message = notification.userInfo?["message"] as? Message,
+-                      message.roomID == currentRoomID else { return }
+-                Task { @MainActor in self.handleReceivedMessage(message) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidReceiveMessage, roomID: currentRoomID) { store, notification, roomID in
++                guard let message = notification.userInfo?["message"] as? Message,
++                      message.roomID == roomID else { return }
++                store.handleReceivedMessage(message)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidDeleteMessage,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let messageID = notification.userInfo?["messageID"] as? String else { return }
+-                Task { @MainActor in self.handleDeletedMessage(messageID) }
+-            })
++            observeMessagePipelineEvent(.messagePipelineDidDeleteMessage, roomID: currentRoomID) { store, notification, _ in
++                guard let messageID = notification.userInfo?["messageID"] as? String else { return }
++                store.handleDeletedMessage(messageID)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidStart,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidStart, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = true }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = true
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFinish,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFinish, roomID: currentRoomID) { store, notification, roomID in
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in self.isSyncing = false }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.isSyncing = false
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidFail,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let error = notification.userInfo?["error"] as? Error else { return }
++            observeMessagePipelineEvent(.messagePipelineDidFail, roomID: currentRoomID) { store, notification, roomID in
++                guard let error = notification.userInfo?["error"] as? Error else { return }
+                 let roomInfo = notification.userInfo?["roomID"] as? String
+-                if roomInfo == nil || roomInfo == currentRoomID {
+-                    Task { @MainActor in
+-                        self.syncError = error
+-                        self.isSyncing = false
+-                        log("Sync error: \(error)", category: "MessageStore")
+-                    }
++                if roomInfo == nil || roomInfo == roomID {
++                    store.syncError = error
++                    store.isSyncing = false
++                    log("Sync error: \(error)", category: "MessageStore")
+                 }
+-            })
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateReactions,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateReactions, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String else { return }
+-                Task { @MainActor in self.refreshReactions(for: recordName) }
+-            })
++                store.refreshReactions(for: recordName)
++            }
+ 
+-            notificationTokens.append(center.addObserver(forName: .messagePipelineDidUpdateAttachment,
+-                                                          object: nil,
+-                                                          queue: nil) { [weak self] notification in
+-                guard let self,
+-                      let room = notification.userInfo?["roomID"] as? String,
+-                      room == currentRoomID,
++            observeMessagePipelineEvent(.messagePipelineDidUpdateAttachment, roomID: currentRoomID) { store, notification, roomID in
++                guard let room = notification.userInfo?["roomID"] as? String,
++                      room == roomID,
+                       let recordName = notification.userInfo?["recordName"] as? String,
+                       let localPath = notification.userInfo?["localPath"] as? String else { return }
+-                Task { @MainActor in
+-                    if let idx = self.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
+-                        self.messages[idx].assetPath = localPath
+-                        do { try self.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
+-                        log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    } else {
+-                        self.pendingAttachmentPaths[recordName] = localPath
+-                        log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+-                    }
++
++                if let idx = store.messages.firstIndex(where: { $0.ckRecordName == recordName }) {
++                    store.messages[idx].assetPath = localPath
++                    do { try store.modelContext.save() } catch { log("Failed to save attachment path: \(error)", category: "MessageStore") }
++                    log("Attachment updated for message=\(recordName)", level: "DEBUG", category: "MessageStore")
++                } else {
++                    store.pendingAttachmentPaths[recordName] = localPath
++                    log("Attachment queued (message not yet in UI): record=\(recordName)", level: "DEBUG", category: "MessageStore")
+                 }
+-            })
++            }
+         }
+         
+         // Subscribe to offline manager events
+@@ -199,6 +173,20 @@
+         // UserIDマイグレーションは廃止（roomID=zoneName不変のため）
+     }
+     
++    private func observeMessagePipelineEvent(
++        _ name: Notification.Name,
++        roomID: String,
++        handler: @escaping @MainActor (MessageStore, Notification, String) -> Void
++    ) {
++        let token = NotificationCenter.default.addObserver(forName: name,
++                                                            object: nil,
++                                                            queue: nil) { [weak self] notification in
++            guard let self else { return }
++            Task { @MainActor in handler(self, notification, roomID) }
++        }
++        notificationTokens.append(token)
++    }
++
+     /// 特定のルーム用のPush Notificationサブスクリプションを設定
+     private func setupRoomPushNotifications() {
+         Task {
+
+tokens used
+171,545
+- MessageSyncPipeline の7個の `NotificationCenter.addObserver` ブロックを `observeMessagePipelineEvent(_:roomID:handler:)` に統合し、roomIDフィルタとMainActorディスパッチを一元化することで可読性と保守性を向上させました（forMarin/Controllers/MessageStore.swift:78-188）。冗長ガード（指示aの対象）も同時に解消しています。  
+- 調査経緯・参照資料・実装要点を `_docs/2025-10-26-readability-refactor.md` に整理し、Serenaメモ（`.serena/memories/project_overview.md`）から得た構造理解や o3MCP/DeepWiki 等が未接続だった事実を明記しました。  
+- サービス体験向上案として「MessageSyncPipeline 通知の型安全化」を `_docs/issue.md` に登録し、string key 依存を解消する今後の改善フローを記録しました。  
+
+テスト: 実行していません（理由: iOS向けXcodeビルド/実機環境が手元CLIにはなく、今回のリファクタはロジック変更のみのため未実施）。  
+
+今後の推奨手順:  
+1. Xcodeで forMarin ターゲットをビルドして MessageSyncPipeline 通知が従来通り流れるかを確認。  
+2. 可能であれば `_docs/issue.md` の型安全化案を設計レビューし、AsyncStream などの導入可否を検討してください。
+OpenAI Codex v0.49.0 (research preview)
+--------
+workdir: /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: minimal
+reasoning summaries: none
+session id: 019a1eba-9001-7570-ad18-816fbc198fb1
+--------
+user
+以下の本文を読み、実施内容を最小限の文字数で密度濃い見出しを1行で返してください。
+制約: 改行なし・接頭辞なし・引用符やコードフェンスなし・最大 20 文字程度。
+
+―― 本文ここから ――
+- MessageSyncPipeline の7個の `NotificationCenter.addObserver` ブロックを `observeMessagePipelineEvent(_:roomID:handler:)` に統合し、roomIDフィルタとMainActorディスパッチを一元化することで可読性と保守性を向上させました（forMarin/Controllers/MessageStore.swift:78-188）。冗長ガード（指示aの対象）も同時に解消しています。  
+- 調査経緯・参照資料・実装要点を `_docs/2025-10-26-readability-refactor.md` に整理し、Serenaメモ（`.serena/memories/project_overview.md`）から得た構造理解や o3MCP/DeepWiki 等が未接続だった事実を明記しました。  
+- サービス体験向上案として「MessageSyncPipeline 通知の型安全化」を `_docs/issue.md` に登録し、string key 依存を解消する今後の改善フローを記録しました。  
+
+テスト: 実行していません（理由: iOS向けXcodeビルド/実機環境が手元CLIにはなく、今回のリファクタはロジック変更のみのため未実施）。  
+
+今後の推奨手順:  
+1. Xcodeで forMarin ターゲットをビルドして MessageSyncPipeline 通知が従来通り流れるかを確認。  
+2. 可能であれば `_docs/issue.md` の型安全化案を設計レビューし、AsyncStream などの導入可否を検討してください。
+―― 本文ここまで ――
+
+Re-connecting... 1/5
+Re-connecting... 2/5
+Re-connecting... 3/5
+Re-connecting... 4/5
+Re-connecting... 5/5
+ERROR: unexpected status 400 Bad Request: {
+  "error": {
+    "message": "Invalid value: 'none'. Supported values are: 'concise', 'detailed', and 'auto'.",
+    "type": "invalid_request_error",
+    "param": "reasoning.summary",
+    "code": "invalid_value"
+  }
+}
+Warning: no last agent message; wrote empty content to /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821/_codex-title.txt
+[codex/codexAutoPR-main-20251026-130821 fe7a9cd] - MessageSyncPipelin
+ 3 files changed, 79 insertions(+), 67 deletions(-)
+ create mode 100644 _docs/2025-10-26-readability-refactor.md
+ create mode 100644 _docs/issue.md
+remote: 
+remote: Create a pull request for 'codex/codexAutoPR-main-20251026-130821' on GitHub by visiting:        
+remote:      https://github.com/2001Y/app-4-marin/pull/new/codex/codexAutoPR-main-20251026-130821        
+remote: 
+To https://github.com/2001Y/app-4-marin.git
+ * [new branch]      codex/codexAutoPR-main-20251026-130821 -> codex/codexAutoPR-main-20251026-130821
+branch 'codex/codexAutoPR-main-20251026-130821' set up to track 'origin/codex/codexAutoPR-main-20251026-130821'.
+sed: 1: "s#(git@|https?://)[^/:] ...": RE error: repetition-operator operand invalid
+https://github.com/2001Y/app-4-marin/pull/5
+PR opened for https://github.com/2001Y/app-4-marin.git: - MessageSyncPipelin
+rm -rf /Users/akitani/codexAutoPR/2001Y-app-4-marin-20251026-130821
+
+
+--- Cleaning up (trap) ---
+=== END 2025-10-26 04:15:51 UTC ===

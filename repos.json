@@ -1,0 +1,8 @@
+{
+  "repos": [
+    { 
+      "clone": "https://github.com/2001Y/app-4-marin.git",
+      "enabled": true
+   }
+  ]
+}
